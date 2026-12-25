@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT
 
 import React from 'react';
+import i18n from 'i18n';
 import Layout from 'antd/lib/layout';
 import { ActiveControl, CombinedState, Workspace } from 'reducers';
 import { useSelector } from 'react-redux';
@@ -54,45 +55,44 @@ interface Props {
 
 const componentShortcuts: Record<string, KeyMapItem> = {
     PASTE_SHAPE: {
-        name: 'Paste shape',
-        description: 'Paste a shape from internal CVAT clipboard',
+        name: i18n.t('annotation.shortcuts.pasteShape'),
+        description: i18n.t('annotation.shortcuts.pasteShapeDesc'),
         sequences: ['ctrl+v', 'command+v'],
         scope: ShortcutScope.OBJECTS_SIDEBAR,
     },
     SWITCH_DRAW_MODE_STANDARD_3D_CONTROLS: {
-        name: 'Draw mode',
-        description:
-            'Repeat the latest procedure of drawing with the same parameters',
+        name: i18n.t('annotation.shortcuts.drawMode'),
+        description: i18n.t('annotation.shortcuts.drawModeDesc'),
         sequences: ['n'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE_CONTROLS'],
     },
     SWITCH_REDRAW_MODE_STANDARD_3D_CONTROLS: {
-        name: 'Redraw shape',
-        description: 'Remove selected shape and redraw it from scratch',
+        name: i18n.t('annotation.shortcuts.redrawShape'),
+        description: i18n.t('annotation.shortcuts.redrawShapeDesc'),
         sequences: ['shift+n'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE_CONTROLS'],
     },
     SWITCH_GROUP_MODE_STANDARD_3D_CONTROLS: {
-        name: 'Group mode',
-        description: 'Activate or deactivate mode to grouping shapes',
+        name: i18n.t('annotation.shortcuts.groupMode'),
+        description: i18n.t('annotation.shortcuts.groupModeDesc'),
         sequences: ['g'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE_CONTROLS'],
     },
     RESET_GROUP_STANDARD_3D_CONTROLS: {
-        name: 'Reset group',
-        description: 'Reset group for selected shapes (in group mode)',
+        name: i18n.t('annotation.shortcuts.resetGroup'),
+        description: i18n.t('annotation.shortcuts.resetGroupDesc'),
         sequences: ['shift+g'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE_CONTROLS'],
     },
     SWITCH_MERGE_MODE_STANDARD_3D_CONTROLS: {
-        name: 'Merge mode',
-        description: 'Activate or deactivate mode to merging shapes',
+        name: i18n.t('annotation.shortcuts.mergeMode'),
+        description: i18n.t('annotation.shortcuts.mergeModeDesc'),
         sequences: ['m'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE_CONTROLS'],
     },
     SWITCH_SPLIT_MODE_STANDARD_3D_CONTROLS: {
-        name: 'Split mode',
-        description: 'Activate or deactivate mode to splitting shapes',
+        name: i18n.t('annotation.shortcuts.splitMode'),
+        description: i18n.t('annotation.shortcuts.splitModeDesc'),
         sequences: ['alt+m'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE_CONTROLS'],
     },

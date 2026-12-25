@@ -6,6 +6,7 @@
 import './styles.scss';
 import React, { useCallback, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import i18n from 'i18n';
 import { connect, useDispatch, useSelector } from 'react-redux';
 import Icon, {
     ArrowDownOutlined, ArrowLeftOutlined, ArrowRightOutlined, ArrowUpOutlined,
@@ -59,74 +60,74 @@ const cvat = getCore();
 
 const componentShortcuts = {
     TILT_UP: {
-        name: 'Rotate camera up',
-        description: 'Rotate the camera upward around the target',
+        name: i18n.t('annotation.shortcuts.rotateCameraUp'),
+        description: i18n.t('annotation.shortcuts.rotateCameraUpDesc'),
         sequences: ['shift+up'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE'],
     },
     TILT_DOWN: {
-        name: 'Rotate camera down',
-        description: 'Rotate the camera downward around the target',
+        name: i18n.t('annotation.shortcuts.rotateCameraDown'),
+        description: i18n.t('annotation.shortcuts.rotateCameraDownDesc'),
         sequences: ['shift+down'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE'],
     },
     ROTATE_LEFT: {
-        name: 'Rotate camera left',
-        description: 'Rotate the camera left around the target',
+        name: i18n.t('annotation.shortcuts.rotateCameraLeft'),
+        description: i18n.t('annotation.shortcuts.rotateCameraLeftDesc'),
         sequences: ['shift+left'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE'],
     },
     ROTATE_RIGHT: {
-        name: 'Rotate camera right',
-        description: 'Rotate the camera right around the target',
+        name: i18n.t('annotation.shortcuts.rotateCameraRight'),
+        description: i18n.t('annotation.shortcuts.rotateCameraRightDesc'),
         sequences: ['shift+right'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE'],
     },
     MOVE_UP: {
-        name: 'Camera Move Up',
-        description: 'Move the camera up',
+        name: i18n.t('annotation.shortcuts.cameraMoveUp'),
+        description: i18n.t('annotation.shortcuts.cameraMoveUpDesc'),
         sequences: ['alt+u'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE'],
     },
     MOVE_DOWN: {
-        name: 'Camera Move Down',
-        description: 'Move the camera down',
+        name: i18n.t('annotation.shortcuts.cameraMoveDown'),
+        description: i18n.t('annotation.shortcuts.cameraMoveDownDesc'),
         sequences: ['alt+o'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE'],
     },
     MOVE_LEFT: {
-        name: 'Camera Move Left',
-        description: 'Move the camera left',
+        name: i18n.t('annotation.shortcuts.cameraMoveLeft'),
+        description: i18n.t('annotation.shortcuts.cameraMoveLeftDesc'),
         sequences: ['alt+j'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE'],
     },
     MOVE_RIGHT: {
-        name: 'Camera Move Right',
-        description: 'Move the camera right',
+        name: i18n.t('annotation.shortcuts.cameraMoveRight'),
+        description: i18n.t('annotation.shortcuts.cameraMoveRightDesc'),
         sequences: ['alt+l'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE'],
     },
     ZOOM_IN: {
-        name: 'Camera Zoom In',
-        description: 'Performs zoom in',
+        name: i18n.t('annotation.shortcuts.cameraZoomIn'),
+        description: i18n.t('annotation.shortcuts.cameraZoomInDesc'),
         sequences: ['alt+i'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE'],
     },
     ZOOM_OUT: {
-        name: 'Camera Zoom Out',
-        description: 'Performs zoom out',
+        name: i18n.t('annotation.shortcuts.cameraZoomOut'),
+        description: i18n.t('annotation.shortcuts.cameraZoomOutDesc'),
         sequences: ['alt+k'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE'],
     },
     NEXT_OBJECT: {
-        name: 'Next object',
-        description: 'Go to the next object and center it on the canvas',
+        name: i18n.t('annotation.shortcuts.nextObject'),
+        description: i18n.t('annotation.shortcuts.nextObjectDesc'),
         sequences: ['tab'],
         scope: ShortcutScope.ANNOTATION_PAGE,
     },
     PREVIOUS_OBJECT: {
-        name: 'Previous object',
-        description: 'Go to the previous object and center it on the canvas',
+        name: i18n.t('annotation.shortcuts.previousObject'),
+        description: i18n.t('annotation.shortcuts.previousObjectDesc'),
         sequences: ['shift+tab'],
         scope: ShortcutScope.ANNOTATION_PAGE,
     },
