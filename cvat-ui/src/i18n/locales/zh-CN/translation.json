@@ -291,7 +291,12 @@
       "noAttributesFound": "未找到属性",
       "noObjectsFound": "未找到对象",
       "cantPlaceTag": "无法在此帧放置标签",
-      "tagLabel": "标签："
+      "tagLabel": "标签：",
+      "checkbox": "复选框：",
+      "values": "值：",
+      "number": "数字：",
+      "text": "文本：",
+      "step": "步长："
     },
     "actions": {
       "appliedToCurrentObject": "所选操作将应用于当前对象",

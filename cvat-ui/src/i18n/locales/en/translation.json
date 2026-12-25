@@ -291,7 +291,12 @@
       "noAttributesFound": "No attributes found",
       "noObjectsFound": "No objects found",
       "cantPlaceTag": "Can't place tag on this frame.",
-      "tagLabel": "Tag label:"
+      "tagLabel": "Tag label:",
+      "checkbox": "Checkbox: ",
+      "values": "Values: ",
+      "number": "Number: ",
+      "text": "Text: ",
+      "step": "Step:"
     },
     "actions": {
       "appliedToCurrentObject": "Selected action will be applied to the current object",
