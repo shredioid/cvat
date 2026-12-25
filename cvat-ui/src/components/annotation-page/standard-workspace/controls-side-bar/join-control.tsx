@@ -4,6 +4,7 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import i18n from 'i18n';
 import Icon from '@ant-design/icons';
 
 import { Canvas } from 'cvat-canvas-wrapper';
@@ -25,8 +26,8 @@ export interface Props {
 
 const componentShortcuts = {
     SWITCH_JOIN_MODE_STANDARD_CONTROLS: {
-        name: 'Join mode',
-        description: 'Activate or deactivate a mode where you can join polygons and masks',
+        name: i18n.t('annotation.shortcuts.joinMode'),
+        description: i18n.t('annotation.shortcuts.joinModeDesc'),
         sequences: ['j'],
         scope: ShortcutScope.STANDARD_WORKSPACE_CONTROLS,
     },

@@ -4,6 +4,7 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import i18n from 'i18n';
 import { useSelector, useDispatch } from 'react-redux';
 import { shallowEqual } from 'utils/redux';
 import Icon from '@ant-design/icons';
@@ -20,8 +21,8 @@ import { SaveIcon } from 'icons';
 
 const componentShortcuts = {
     SAVE_JOB: {
-        name: 'Save the job',
-        description: 'Submit unsaved changes of annotations to the server',
+        name: i18n.t('annotation.saveTheJob'),
+        description: i18n.t('annotation.saveJobDescription'),
         sequences: ['ctrl+s', 'command+s'],
         scope: ShortcutScope.ANNOTATION_PAGE,
     },

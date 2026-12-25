@@ -4,6 +4,7 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import i18n from 'i18n';
 import Icon from '@ant-design/icons';
 
 import { getCVATStore } from 'cvat-store';
@@ -27,8 +28,8 @@ export interface Props {
 
 const componentShortcuts = {
     SWITCH_SLICE_MODE_STANDARD_CONTROLS: {
-        name: 'Slice mode',
-        description: 'Activate or deactivate a mode to slice a polygon/mask',
+        name: i18n.t('annotation.shortcuts.sliceMode'),
+        description: i18n.t('annotation.shortcuts.sliceModeDesc'),
         sequences: ['alt+j'],
         scope: ShortcutScope.STANDARD_WORKSPACE_CONTROLS,
     },

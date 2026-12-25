@@ -5,6 +5,7 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import i18n from 'i18n';
 import { Col } from 'antd/lib/grid';
 import Icon, { CheckCircleOutlined, LoadingOutlined } from '@ant-design/icons';
 import Modal from 'antd/lib/modal';
@@ -40,14 +41,14 @@ interface Props {
 
 const componentShortcuts = {
     UNDO: {
-        name: 'Undo action',
-        description: 'Cancel the latest action related with objects',
+        name: i18n.t('annotation.shortcuts.undoAction'),
+        description: i18n.t('annotation.shortcuts.undoActionDesc'),
         sequences: ['ctrl+z', 'command+z'],
         scope: ShortcutScope.ANNOTATION_PAGE,
     },
     REDO: {
-        name: 'Redo action',
-        description: 'Cancel undo action',
+        name: i18n.t('annotation.shortcuts.redoAction'),
+        description: i18n.t('annotation.shortcuts.redoActionDesc'),
         sequences: ['ctrl+shift+z', 'command+shift+z', 'ctrl+y'],
         scope: ShortcutScope.ANNOTATION_PAGE,
     },

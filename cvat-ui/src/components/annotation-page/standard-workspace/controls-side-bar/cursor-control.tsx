@@ -5,6 +5,7 @@
 
 import React from 'react';
 import { useTranslation } from 'react-i18next';
+import i18n from 'i18n';
 import { useDispatch, useSelector } from 'react-redux';
 import Icon from '@ant-design/icons';
 
@@ -28,8 +29,8 @@ export interface Props {
 
 const componentShortcuts = {
     CANCEL: {
-        name: 'Cancel',
-        description: 'Cancel any active canvas mode',
+        name: i18n.t('common.cancel'),
+        description: i18n.t('annotation.shortcuts.cancelDesc'),
         sequences: ['esc'],
         scope: ShortcutScope.STANDARD_WORKSPACE_CONTROLS,
     },

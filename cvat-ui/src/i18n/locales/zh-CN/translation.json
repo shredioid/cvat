@@ -429,7 +429,18 @@
       "focusInputFrame": "聚焦帧输入框",
       "focusInputFrameDesc": "聚焦到更改当前帧的输入框",
       "searchFrameByName": "按名称搜索帧",
-      "searchFrameByNameDesc": "打开按名称搜索帧对话框"
+      "searchFrameByNameDesc": "打开按名称搜索帧对话框",
+      "undoAction": "撤销操作",
+      "undoActionDesc": "取消与对象相关的最新操作",
+      "redoAction": "重做操作",
+      "redoActionDesc": "取消撤销操作",
+      "cancelDesc": "取消任何活动的画布模式",
+      "joinMode": "连接模式",
+      "joinModeDesc": "激活或停用连接多边形和掩膜的模式",
+      "sliceMode": "切割模式",
+      "sliceModeDesc": "激活或停用切割多边形/掩膜的模式",
+      "switchLabel": "切换标签",
+      "switchLabelDesc": "更改选中对象、活动对象或下一个创建对象的标签"
     },
     "appearance": {
       "appearance": "外观",

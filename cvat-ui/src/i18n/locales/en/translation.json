@@ -429,7 +429,18 @@
       "focusInputFrame": "Focus input frame",
       "focusInputFrameDesc": "Focus on the element to change the current frame",
       "searchFrameByName": "Search frame by name",
-      "searchFrameByNameDesc": "Open search frame by name dialog"
+      "searchFrameByNameDesc": "Open search frame by name dialog",
+      "undoAction": "Undo action",
+      "undoActionDesc": "Cancel the latest action related with objects",
+      "redoAction": "Redo action",
+      "redoActionDesc": "Cancel undo action",
+      "cancelDesc": "Cancel any active canvas mode",
+      "joinMode": "Join mode",
+      "joinModeDesc": "Activate or deactivate a mode where you can join polygons and masks",
+      "sliceMode": "Slice mode",
+      "sliceModeDesc": "Activate or deactivate a mode to slice a polygon/mask",
+      "switchLabel": "Switch label",
+      "switchLabelDesc": "Change label of selected objects, an activated object, or the next created object"
     },
     "appearance": {
       "appearance": "Appearance",
