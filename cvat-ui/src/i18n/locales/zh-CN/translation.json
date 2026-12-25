@@ -10,6 +10,7 @@
     "delete": "删除",
     "search": "搜索…",
     "reset": "重置",
+    "close": "关闭",
     "loading": "加载中…",
     "connecting": "连接中…",
     "cannotConnectToServer": "无法连接到服务器"
@@ -300,7 +301,14 @@
       "allFrames": "所有帧",
       "fromCurrent": "从当前",
       "upToCurrent": "到当前",
-      "setupParameters": "设置操作参数 "
+      "setupParameters": "设置操作参数 ",
+      "notAvailableForAudio": "音频作业不支持标注操作"
+    },
+    "removeObject": {
+      "objectIsLocked": "对象已锁定",
+      "removeObject": "移除对象",
+      "areYouSure": "确定要移除吗？",
+      "trackWarning": "您要移除的对象是轨迹。继续将移除多个帧上的已绘制对象。若只想在此帧隐藏，请改用 outside 功能。"
     },
     "appearance": {
       "appearance": "外观",

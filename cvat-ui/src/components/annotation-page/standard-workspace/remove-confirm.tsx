@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT
 
 import React, { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { shallowEqual } from 'utils/redux';
 import { CombinedState } from 'reducers';
@@ -16,6 +17,7 @@ import { ObjectType } from 'cvat-core-wrapper';
 
 export default function RemoveConfirmComponent(): JSX.Element | null {
     const dispatch = useDispatch();
+    const { t } = useTranslation();
     const [visible, setVisible] = useState(false);
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState<string | JSX.Element>('');
@@ -35,17 +37,15 @@ export default function RemoveConfirmComponent(): JSX.Element | null {
     useEffect(() => {
         const newVisible = (!!objectState && !force && objectState.lock) ||
             (objectState?.objectType === ObjectType.TRACK && !force);
-        setTitle(objectState?.lock ? 'Object is locked' : 'Remove object');
-        let descriptionMessage: string | JSX.Element = 'Are you sure you want to remove it?';
+        setTitle(objectState?.lock ? t('annotation.removeObject.objectIsLocked') : t('annotation.removeObject.removeObject'));
+        let descriptionMessage: string | JSX.Element = t('annotation.removeObject.areYouSure');
 
         if (objectState?.objectType === ObjectType.TRACK && !force) {
             descriptionMessage = (
                 <>
                     <Text>
                         {
-                            `The object you are trying to remove is a track.
-                            If you continue, it removes many drawn objects on different frames.
-                            If you want to hide it only on this frame, use the outside feature instead.
+                            `${t('annotation.removeObject.trackWarning')}
                             ${descriptionMessage}`
                         }
                     </Text>
@@ -67,8 +67,8 @@ export default function RemoveConfirmComponent(): JSX.Element | null {
     return (
         <Modal
             okType='primary'
-            okText='Yes'
-            cancelText='Cancel'
+            okText={t('annotation.propagate.yes')}
+            cancelText={t('common.cancel')}
             title={title}
             open={visible}
             cancelButtonProps={{

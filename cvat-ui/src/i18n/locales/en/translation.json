@@ -10,6 +10,7 @@
     "delete": "Delete",
     "search": "Search ...",
     "reset": "Reset",
+    "close": "Close",
     "loading": "Loading...",
     "connecting": "Connecting...",
     "cannotConnectToServer": "Cannot connect to the server"
@@ -300,7 +301,14 @@
       "allFrames": "All frames",
       "fromCurrent": "From current",
       "upToCurrent": "Up to current",
-      "setupParameters": "Setup action parameters "
+      "setupParameters": "Setup action parameters ",
+      "notAvailableForAudio": "Annotation actions are not available for audio jobs"
+    },
+    "removeObject": {
+      "objectIsLocked": "Object is locked",
+      "removeObject": "Remove object",
+      "areYouSure": "Are you sure you want to remove it?",
+      "trackWarning": "The object you are trying to remove is a track. If you continue, it removes many drawn objects on different frames. If you want to hide it only on this frame, use the outside feature instead."
     },
     "appearance": {
       "appearance": "Appearance",
