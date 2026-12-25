@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT
 
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { shallowEqual } from 'utils/redux';
 import {
@@ -134,6 +135,7 @@ const getKeypointAttributesSubfields = (labels: Label[]): Record<string, any> =>
 };
 
 function FiltersModalComponent(): JSX.Element {
+    const { t } = useTranslation();
     const { labels, activeFilters, visible } = useSelector(
         (state: CombinedState) => ({
             labels: state.annotation.job.labels,
@@ -157,7 +159,7 @@ function FiltersModalComponent(): JSX.Element {
             ...AntdConfig,
             fields: {
                 label: {
-                    label: 'Label',
+                    label: t('annotation.filters.label'),
                     type: 'select',
                     valueSources: ['value'] as 'value'[],
                     fieldSettings: {
@@ -168,92 +170,92 @@ function FiltersModalComponent(): JSX.Element {
                     },
                 },
                 type: {
-                    label: 'Type',
+                    label: t('annotation.filters.type'),
                     type: 'select',
                     fieldSettings: {
                         listValues: [
-                            { value: 'shape', title: 'Shape' },
-                            { value: 'track', title: 'Track' },
-                            { value: 'tag', title: 'Tag' },
+                            { value: 'shape', title: t('annotation.filters.shape') },
+                            { value: 'track', title: t('annotation.filters.track') },
+                            { value: 'tag', title: t('annotation.filters.tag') },
                         ],
                     },
                 },
                 shape: {
-                    label: 'Shape',
+                    label: t('annotation.filters.shape'),
                     type: 'select',
                     fieldSettings: {
                         listValues: [
-                            { value: 'rectangle', title: 'Rectangle' },
-                            { value: 'points', title: 'Points' },
-                            { value: 'polyline', title: 'Polyline' },
-                            { value: 'polygon', title: 'Polygon' },
-                            { value: 'cuboid', title: 'Cuboid' },
-                            { value: 'ellipse', title: 'Ellipse' },
-                            { value: 'skeleton', title: 'Skeleton' },
-                            { value: 'mask', title: 'Mask' },
+                            { value: 'rectangle', title: t('annotation.filters.rectangle') },
+                            { value: 'points', title: t('annotation.filters.points') },
+                            { value: 'polyline', title: t('annotation.filters.polyline') },
+                            { value: 'polygon', title: t('annotation.filters.polygon') },
+                            { value: 'cuboid', title: t('annotation.filters.cuboid') },
+                            { value: 'ellipse', title: t('annotation.filters.ellipse') },
+                            { value: 'skeleton', title: t('annotation.filters.skeleton') },
+                            { value: 'mask', title: t('annotation.filters.mask') },
                         ],
                     },
                 },
                 occluded: {
-                    label: 'Occluded',
+                    label: t('annotation.filters.occluded'),
                     type: 'boolean',
                 },
                 source: {
-                    label: 'Source',
+                    label: t('annotation.filters.source'),
                     type: 'select',
                     fieldSettings: {
                         listValues: [
-                            { value: 'auto', title: 'Auto' },
-                            { value: 'semi-auto', title: 'Semi-auto' },
-                            { value: 'manual', title: 'Manual' },
-                            { value: 'file', title: 'File' },
-                            { value: 'consensus', title: 'Consensus' },
+                            { value: 'auto', title: t('annotation.filters.auto') },
+                            { value: 'semi-auto', title: t('annotation.filters.semiAuto') },
+                            { value: 'manual', title: t('annotation.filters.manual') },
+                            { value: 'file', title: t('annotation.filters.file') },
+                            { value: 'consensus', title: t('annotation.filters.consensus') },
                         ],
                     },
                 },
                 width: {
-                    label: 'Width',
+                    label: t('annotation.filters.width'),
                     type: 'number',
                     fieldSettings: { min: 0 },
                 },
                 height: {
-                    label: 'Height',
+                    label: t('annotation.filters.height'),
                     type: 'number',
                     fieldSettings: { min: 0 },
                 },
                 rotation: {
-                    label: 'Rotation',
+                    label: t('annotation.filters.rotation'),
                     type: 'number',
                     fieldSettings: { min: 0 },
                 },
                 objectID: {
-                    label: 'ObjectID',
+                    label: t('annotation.filters.objectID'),
                     type: 'number',
                     hideForCompare: true,
                     fieldSettings: { min: 0 },
                 },
                 serverID: {
-                    label: 'ServerID',
+                    label: t('annotation.filters.serverID'),
                     type: 'number',
                     hideForCompare: true,
                     fieldSettings: { min: 0 },
                 },
                 score: {
-                    label: 'Score',
+                    label: t('annotation.filters.score'),
                     type: 'number',
                     fieldSettings: { min: 0, max: 1 },
                 },
                 votes: {
-                    label: 'Votes',
+                    label: t('annotation.filters.votes'),
                     type: 'number',
                     fieldSettings: { min: 0 },
                 },
                 zOrder: {
-                    label: 'Z order',
+                    label: t('annotation.filters.zOrder'),
                     type: 'number',
                 },
                 attr: {
-                    label: 'Attributes',
+                    label: t('annotation.filters.attributes'),
                     type: '!struct',
                     subfields: getAttributesSubfields(labels),
                     fieldSettings: {
@@ -274,7 +276,7 @@ function FiltersModalComponent(): JSX.Element {
             ...AntdConfig,
             fields: {
                 label: {
-                    label: 'Label',
+                    label: t('annotation.filters.label'),
                     type: 'select',
                     operators: ['select_equals', 'select_any_in'],
                     valueSources: ['value'] as 'value'[],
@@ -283,12 +285,12 @@ function FiltersModalComponent(): JSX.Element {
                     },
                 },
                 occluded: {
-                    label: 'Occluded',
+                    label: t('annotation.filters.occluded'),
                     type: 'boolean',
                 },
                 ...(Object.keys(keypointAttributesSubfields).length ? {
                     attr: {
-                        label: 'Attributes',
+                        label: t('annotation.filters.attributes'),
                         type: '!struct',
                         subfields: keypointAttributesSubfields,
                         fieldSettings: {

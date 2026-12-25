@@ -121,7 +121,7 @@ function StatisticsModalComponent(props: StateToProps & DispatchToProps): JSX.El
 
     rows.push({
         key: '___total',
-        label: 'Total',
+        label: t('annotation.statistics.total'),
         rectangle: `${data.total.rectangle.shape} / ${data.total.rectangle.track}`,
         polygon: `${data.total.polygon.shape} / ${data.total.polygon.track}`,
         polyline: `${data.total.polyline.shape} / ${data.total.polyline.track}`,
