@@ -157,7 +157,12 @@
       "makingServerRequest": "Making a server request",
       "simplifyThresholdHint": "Lower values create simpler shapes with fewer points. Higher values preserve more detail and points.",
       "threshold": "threshold",
-      "initializingContour": "Initializing contour utilities.."
+      "initializingContour": "Initializing contour utilities..",
+      "removeCameraRays": "Remove all camera rays for the current frame.",
+      "removeAllRays": "Remove all rays",
+      "top": "Top",
+      "side": "Side",
+      "front": "Front"
     },
     "contextMenu": {
       "openIssue": "Open an issue ...",

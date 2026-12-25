@@ -157,7 +157,12 @@
       "makingServerRequest": "正在向服务器发送请求",
       "simplifyThresholdHint": "数值越低，形状越简单、点越少；数值越高，保留的细节和点越多",
       "threshold": "阈值",
-      "initializingContour": "正在初始化轮廓工具..."
+      "initializingContour": "正在初始化轮廓工具...",
+      "removeCameraRays": "移除当前帧的所有相机射线",
+      "removeAllRays": "移除所有射线",
+      "top": "顶部",
+      "side": "侧面",
+      "front": "正面"
     },
     "contextMenu": {
       "openIssue": "打开问题…",
