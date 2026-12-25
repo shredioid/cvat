@@ -198,7 +198,9 @@
       "opencvProcessingError": "OpenCV.js processing error occurred",
       "drawing": "Drawing",
       "image": "Image",
-      "tracking": "Tracking"
+      "tracking": "Tracking",
+      "prompting": "Prompting",
+      "autoLabeling": "Auto-labeling"
     },
     "contextMenu": {
       "openIssue": "Open an issue ...",

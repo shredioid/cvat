@@ -1544,15 +1544,15 @@ export class ToolsControlComponent extends React.PureComponent<Props & WithTrans
                     onChange={(key) => this.setState({ activeTab: key as 'interactors' | 'detectors' | 'trackers' })}
                     items={[{
                         key: 'interactors',
-                        label: 'Prompting',
+                        label: this.props.t('annotation.controls.prompting'),
                         children: this.renderInteractorBlock(),
                     }, {
                         key: 'detectors',
-                        label: 'Auto-labeling',
+                        label: this.props.t('annotation.controls.autoLabeling'),
                         children: this.renderDetectorBlock(),
                     }, {
                         key: 'trackers',
-                        label: 'Tracking',
+                        label: this.props.t('annotation.controls.tracking'),
                         children: this.renderTrackerBlock(),
                     }]}
                 />
