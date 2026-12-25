@@ -169,7 +169,18 @@
       "key": "key",
       "positivePoints": "Positive points can be added by left-clicking the image.",
       "negativePoints": "Negative points can be added by right-clicking the image.",
-      "selectInteractorForHelp": "Select an interactor to see help message"
+      "selectInteractorForHelp": "Select an interactor to see help message",
+      "interactionError": "Interaction error occurred",
+      "trackingError": "Tracking error occurred",
+      "noShapesToDisplay": "No shapes to display",
+      "trackerInitializationError": "Tracker initialization error",
+      "trackingErrorShort": "Tracking error",
+      "couldNotInitializeContour": "Could not initialize contour utilities",
+      "detectionError": "Detection error occurred",
+      "waitingServerResponse": "Waiting for a server response..",
+      "couldNotInitializeOpenCV": "Could not initialize OpenCV library",
+      "followObjectEdges": "Follow object edges to outline the object.",
+      "trackerAppliedToRectangles": "The tracker will be applied to drawn rectangles"
     },
     "contextMenu": {
       "openIssue": "Open an issue ...",

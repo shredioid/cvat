@@ -169,7 +169,18 @@
       "key": "键",
       "positivePoints": "正点可通过左键点击图像添加。",
       "negativePoints": "负点可通过右键点击图像添加。",
-      "selectInteractorForHelp": "选择交互器以查看帮助信息"
+      "selectInteractorForHelp": "选择交互器以查看帮助信息",
+      "interactionError": "交互出错",
+      "trackingError": "跟踪出错",
+      "noShapesToDisplay": "无形状可显示",
+      "trackerInitializationError": "跟踪器初始化错误",
+      "trackingErrorShort": "跟踪错误",
+      "couldNotInitializeContour": "无法初始化轮廓工具",
+      "detectionError": "检测出错",
+      "waitingServerResponse": "正在等待服务器响应...",
+      "couldNotInitializeOpenCV": "无法初始化 OpenCV 库",
+      "followObjectEdges": "沿对象边缘勾勒轮廓。",
+      "trackerAppliedToRectangles": "跟踪器将应用于已绘制的矩形"
     },
     "contextMenu": {
       "openIssue": "打开问题…",

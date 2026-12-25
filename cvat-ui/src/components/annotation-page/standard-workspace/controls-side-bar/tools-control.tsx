@@ -604,7 +604,7 @@ export class ToolsControlComponent extends React.PureComponent<Props & WithTrans
         } catch (error: any) {
             notification.error({
                 description: <CVATMarkdown>{error.message}</CVATMarkdown>,
-                message: 'Interaction error occurred',
+                message: this.props.t('annotation.controls.interactionError'),
                 duration: null,
             });
         }
@@ -728,7 +728,7 @@ export class ToolsControlComponent extends React.PureComponent<Props & WithTrans
         } catch (error: any) {
             notification.error({
                 description: <CVATMarkdown>{error.message}</CVATMarkdown>,
-                message: 'Tracking error occurred',
+                message: this.props.t('annotation.controls.trackingError'),
                 duration: null,
             });
         }
@@ -843,7 +843,7 @@ export class ToolsControlComponent extends React.PureComponent<Props & WithTrans
         if (!shapesToBeDrawn.length) {
             if (!this.interaction.noShapesMessage) {
                 this.interaction.noShapesMessage = message.info({
-                    content: 'No shapes to display',
+                    content: this.props.t('annotation.controls.noShapesToDisplay'),
                     duration: 0,
                 });
             }
@@ -900,7 +900,7 @@ export class ToolsControlComponent extends React.PureComponent<Props & WithTrans
             objectState.descriptions = originalDescriptions;
             objectState.keyframe = originalKeyframe;
             notification.error({
-                message: 'Tracking error occurred',
+                message: this.props.t('annotation.controls.trackingError'),
                 description: <CVATMarkdown>{error instanceof Error ? error.message : String(error)}</CVATMarkdown>,
                 duration: null,
             });
@@ -1033,7 +1033,7 @@ export class ToolsControlComponent extends React.PureComponent<Props & WithTrans
                         trackingData.stateless.delete(trackerID);
                     } catch (error: any) {
                         notification.error({
-                            message: 'Tracker initialization error',
+                            message: this.props.t('annotation.controls.trackerInitializationError'),
                             description: <CVATMarkdown>{error.message}</CVATMarkdown>,
                             duration: null,
                         });
@@ -1086,7 +1086,7 @@ export class ToolsControlComponent extends React.PureComponent<Props & WithTrans
                         }
                     } catch (error: any) {
                         notification.error({
-                            message: 'Tracking error',
+                            message: this.props.t('annotation.controls.trackingErrorShort'),
                             description: <CVATMarkdown>{error.message}</CVATMarkdown>,
                             duration: null,
                         });
@@ -1158,7 +1158,7 @@ export class ToolsControlComponent extends React.PureComponent<Props & WithTrans
                 await openCVWrapper.initialize(() => {});
             } catch (error: any) {
                 notification.error({
-                    message: 'Could not initialize contour utilities',
+                    message: this.props.t('annotation.controls.couldNotInitializeContour'),
                     description: <CVATMarkdown>{error.message}</CVATMarkdown>,
                     duration: null,
                 });
@@ -1516,7 +1516,7 @@ export class ToolsControlComponent extends React.PureComponent<Props & WithTrans
                     } catch (error: any) {
                         notification.error({
                             description: <CVATMarkdown>{error.message}</CVATMarkdown>,
-                            message: 'Detection error occurred',
+                            message: this.props.t('annotation.controls.detectionError'),
                             duration: null,
                         });
                     } finally {
@@ -1623,7 +1623,7 @@ export class ToolsControlComponent extends React.PureComponent<Props & WithTrans
                 closable={false}
                 footer={[]}
             >
-                <Text>Waiting for a server response..</Text>
+                <Text>{this.props.t('annotation.controls.waitingServerResponse')}</Text>
                 <LoadingOutlined style={{ marginLeft: '10px' }} />
             </Modal>
         ) : null;

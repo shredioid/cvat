@@ -311,7 +311,7 @@ class OpenCVControlComponent extends React.PureComponent<Props & DispatchToProps
         } catch (error: any) {
             notification.error({
                 description: error.toString(),
-                message: 'Could not initialize OpenCV library',
+                message: this.props.t('annotation.controls.couldNotInitializeOpenCV'),
             });
             this.setState({
                 initializationError: true,
@@ -353,7 +353,7 @@ class OpenCVControlComponent extends React.PureComponent<Props & DispatchToProps
                                                 markdown: [
                                                     '### Intelligent scissors',
                                                     '',
-                                                    'Follow object edges to outline the object.',
+                                                    this.props.t('annotation.controls.followObjectEdges'),
                                                     '',
                                                     '**Actions**',
                                                     '- Click to add a point.',
@@ -429,7 +429,7 @@ class OpenCVControlComponent extends React.PureComponent<Props & DispatchToProps
             <>
                 <Row justify='start'>
                     <Col className='cvat-opencv-tracker-help-message'>
-                        <Alert type='info' message='The tracker will be applied to drawn rectangles' />
+                        <Alert type='info' message={this.props.t('annotation.controls.trackerAppliedToRectangles')} />
                     </Col>
                 </Row>
                 <Row justify='start'>
