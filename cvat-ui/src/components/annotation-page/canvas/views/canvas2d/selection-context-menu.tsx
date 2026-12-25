@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 
 import React, { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import Button from 'antd/lib/button';
 import Dropdown from 'antd/lib/dropdown';
@@ -53,6 +54,7 @@ import {
 
 export default function SelectionContextMenu(): JSX.Element | null {
     const dispatch = useDispatch<ThunkDispatch>();
+    const { t } = useTranslation();
     const {
         annotations,
         selectedStatesID,
@@ -328,7 +330,7 @@ export default function SelectionContextMenu(): JSX.Element | null {
             role='button'
             tabIndex={0}
             className='cvat-canvas-selected-objects-more-button'
-            aria-label='More selection actions'
+            aria-label={t('annotation.selection.moreActions')}
         >
             <MoreOutlined />
         </Col>
@@ -363,19 +365,21 @@ export default function SelectionContextMenu(): JSX.Element | null {
                             size='small'
                             labels={applicableLabels}
                             value={selectedLabelID}
-                            placeholder={selectedLabelID === null ? 'Multiple labels' : 'Select label'}
+                            placeholder={selectedLabelID === null ?
+                                t('annotation.selection.multipleLabels') :
+                                t('annotation.selection.selectLabel')}
                             onChange={(label: Label): void => {
                                 for (const selectedState of selectedStates) selectedState.label = label;
                                 updateSelection(selectedStates);
                             }}
                             tooltip={labelSelectorDisabled ?
-                                labelSelectorDisabledReason : 'Change current label'}
+                                labelSelectorDisabledReason : t('annotation.objectsSideBar.changeCurrentLabel')}
                             className='cvat-objects-sidebar-state-item-label-selector'
                             popupClassName='cvat-objects-sidebar-state-item-label-dropdown'
                             popupMatchSelectWidth={false}
                         />
                     ) : (
-                        <Select disabled size='small' placeholder='No common labels' />
+                        <Select disabled size='small' placeholder={t('annotation.selection.noCommonLabels')} />
                     )}
                 </Col>
                 {layerPickerVisible ? (
@@ -481,12 +485,12 @@ export default function SelectionContextMenu(): JSX.Element | null {
                         />
                     </span>
                 </CVATTooltip>
-                <CVATTooltip title='Delete selection'>
+                <CVATTooltip title={t('annotation.selection.deleteSelection')}>
                     <Button
                         type='text'
                         size='small'
                         danger
-                        aria-label='Delete selection'
+                        aria-label={t('annotation.selection.deleteSelection')}
                         icon={<DeleteOutlined />}
                         onClick={async (): Promise<void> => {
                             if (canvasInstance instanceof Canvas) {

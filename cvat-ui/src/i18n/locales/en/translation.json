@@ -214,7 +214,35 @@
     "review": {
       "describeIssue": "Please, describe the issue",
       "fillOutField": "Please, fill out the field",
-      "submit": "Submit"
+      "submit": "Submit",
+      "collapseChat": "Collapse the chat",
+      "typeComment": "Type a comment here…",
+      "noCommentsFound": "No comments found",
+      "issue": "Issue",
+      "issueNumber": "Issue #{{id}}"
+    },
+    "search": {
+      "typeToSearch": "Type to search",
+      "noFramesFound": "No frames found"
+    },
+    "selection": {
+      "moreActions": "More selection actions",
+      "noCommonLabels": "No common labels",
+      "deleteSelection": "Delete selection",
+      "multipleLabels": "Multiple labels",
+      "selectLabel": "Select label"
+    },
+    "removeAnnotations": {
+      "title": "Remove Annotations",
+      "remove": "Remove",
+      "aboutToRemove": "You are about to remove all annotations from every frame.",
+      "selectRangeBelow": "If you want to remove them from certain frames only, select a range below.",
+      "changesTakeEffect": "Changes take effect only when you save the job.",
+      "selectRange": "Select Range",
+      "from": "From:",
+      "to": "To:",
+      "applicableOnlyForRange": "Applicable only for annotations in range",
+      "deleteOnlyKeyframes": "Delete only keyframes for tracks"
     },
     "appearance": {
       "appearance": "Appearance",

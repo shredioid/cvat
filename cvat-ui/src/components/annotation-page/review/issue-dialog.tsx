@@ -6,6 +6,7 @@
 import React, {
     useState, useEffect, useRef, useCallback,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 import ReactDOM from 'react-dom';
 import { useDispatch } from 'react-redux';
 import dayjs from 'dayjs';
@@ -45,6 +46,7 @@ export default function IssueDialog(props: Props): JSX.Element {
     const ref = useRef<HTMLDivElement>(null);
     const [currentText, setCurrentText] = useState<string>('');
     const dispatch = useDispatch();
+    const { t } = useTranslation();
     const {
         issue,
         left,
@@ -160,19 +162,19 @@ export default function IssueDialog(props: Props): JSX.Element {
         >
             <Row className='cvat-issue-dialog-header' justify='space-between' wrap={false}>
                 <Col className='cvat-issue-dialog-title'>
-                    <Text strong>{typeof id === 'number' ? `Issue #${id}` : 'Issue'}</Text>
+                    <Text strong>{typeof id === 'number' ? t('annotation.review.issueNumber', { id }) : t('annotation.review.issue')}</Text>
                     <IssueViewControls issue={issue} isFetching={isFetching} />
                 </Col>
                 <Col>
-                    <CVATTooltip title='Collapse the chat'>
+                    <CVATTooltip title={t('annotation.review.collapseChat')}>
                         <CloseOutlined onClick={collapse} />
                     </CVATTooltip>
                 </Col>
             </Row>
-            <div className='cvat-issue-dialog-chat'>{lines.length ? lines : 'No comments found'}</div>
+            <div className='cvat-issue-dialog-chat'>{lines.length ? lines : t('annotation.review.noCommentsFound')}</div>
             <Input
                 className='cvat-issue-dialog-input'
-                placeholder='Type a comment here…'
+                placeholder={t('annotation.review.typeComment')}
                 value={currentText}
                 onChange={(event: React.ChangeEvent<HTMLInputElement>) => {
                     setCurrentText(event.target.value);

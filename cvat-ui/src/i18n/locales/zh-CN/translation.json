@@ -214,7 +214,35 @@
     "review": {
       "describeIssue": "请描述问题",
       "fillOutField": "请填写该字段",
-      "submit": "提交"
+      "submit": "提交",
+      "collapseChat": "收起聊天",
+      "typeComment": "在此输入评论…",
+      "noCommentsFound": "暂无评论",
+      "issue": "问题",
+      "issueNumber": "问题 #{{id}}"
+    },
+    "search": {
+      "typeToSearch": "输入以搜索",
+      "noFramesFound": "未找到帧"
+    },
+    "selection": {
+      "moreActions": "更多选择操作",
+      "noCommonLabels": "无公共标签",
+      "deleteSelection": "删除选中",
+      "multipleLabels": "多个标签",
+      "selectLabel": "选择标签"
+    },
+    "removeAnnotations": {
+      "title": "移除标注",
+      "remove": "移除",
+      "aboutToRemove": "您即将从所有帧中移除全部标注。",
+      "selectRangeBelow": "若仅需从某些帧中移除，请在下方选择范围。",
+      "changesTakeEffect": "更改仅在保存作业后生效。",
+      "selectRange": "选择范围",
+      "from": "从：",
+      "to": "到：",
+      "applicableOnlyForRange": "仅适用于范围内的标注",
+      "deleteOnlyKeyframes": "仅删除轨迹的关键帧"
     },
     "appearance": {
       "appearance": "外观",

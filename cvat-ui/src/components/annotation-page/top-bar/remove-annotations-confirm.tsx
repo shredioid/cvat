@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 
 import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import Modal from 'antd/lib/modal';
 import Text from 'antd/lib/typography/Text';
 import InputNumber from 'antd/lib/input-number';
@@ -25,6 +26,7 @@ function RemoveAnnotationsConfirm(props: RemoveAnnotationsConfirmProps): JSX.Ele
         onClose,
         onRemove,
     } = props;
+    const { t } = useTranslation();
     const [removeFrom, setRemoveFrom] = useState<number | undefined>();
     const [removeUpTo, setRemoveUpTo] = useState<number | undefined>();
     const [removeOnlyKeyframes, setRemoveOnlyKeyframes] = useState(false);
@@ -41,13 +43,13 @@ function RemoveAnnotationsConfirm(props: RemoveAnnotationsConfirmProps): JSX.Ele
         <Modal
             destroyOnClose
             open={open}
-            title='Remove Annotations'
+            title={t('annotation.removeAnnotations.title')}
             className='cvat-modal-confirm-remove-annotation'
             okButtonProps={{
                 type: 'primary',
                 danger: true,
             }}
-            okText='Remove'
+            okText={t('annotation.removeAnnotations.remove')}
             onCancel={onClose}
             onOk={() => {
                 onRemove(removeFrom, removeUpTo, removeOnlyKeyframes);
@@ -55,9 +57,9 @@ function RemoveAnnotationsConfirm(props: RemoveAnnotationsConfirmProps): JSX.Ele
             }}
         >
             <div>
-                <Text>You are about to remove all annotations from every frame. </Text>
-                <Text>If you want to remove them from certain frames only, select a range below. </Text>
-                <Text>Changes take effect only when you save the job.</Text>
+                <Text>{t('annotation.removeAnnotations.aboutToRemove')} </Text>
+                <Text>{t('annotation.removeAnnotations.selectRangeBelow')} </Text>
+                <Text>{t('annotation.removeAnnotations.changesTakeEffect')}</Text>
                 <br />
                 <br />
                 <br />
@@ -65,10 +67,10 @@ function RemoveAnnotationsConfirm(props: RemoveAnnotationsConfirmProps): JSX.Ele
                     bordered={false}
                     items={[{
                         key: 1,
-                        label: <Text>Select Range</Text>,
+                        label: <Text>{t('annotation.removeAnnotations.selectRange')}</Text>,
                         children: (
                             <>
-                                <Text>From: </Text>
+                                <Text>{t('annotation.removeAnnotations.from')} </Text>
                                 <InputNumber
                                     min={0}
                                     max={stopFrame}
@@ -76,7 +78,7 @@ function RemoveAnnotationsConfirm(props: RemoveAnnotationsConfirmProps): JSX.Ele
                                         setRemoveFrom(value ?? undefined);
                                     }}
                                 />
-                                <Text>  To: </Text>
+                                <Text> {t('annotation.removeAnnotations.to')} </Text>
                                 <InputNumber
                                     min={0}
                                     max={stopFrame}
@@ -84,7 +86,7 @@ function RemoveAnnotationsConfirm(props: RemoveAnnotationsConfirmProps): JSX.Ele
                                         setRemoveUpTo(value ?? undefined);
                                     }}
                                 />
-                                <CVATTooltip title='Applicable only for annotations in range'>
+                                <CVATTooltip title={t('annotation.removeAnnotations.applicableOnlyForRange')}>
                                     <br />
                                     <br />
                                     <Checkbox
@@ -93,7 +95,7 @@ function RemoveAnnotationsConfirm(props: RemoveAnnotationsConfirmProps): JSX.Ele
                                             setRemoveOnlyKeyframes(check.target.checked);
                                         }}
                                     >
-                                        Delete only keyframes for tracks
+                                        {t('annotation.removeAnnotations.deleteOnlyKeyframes')}
                                     </Checkbox>
                                 </CVATTooltip>
                             </>
