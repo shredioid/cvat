@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT
 
 import React from 'react';
+import { withTranslation, WithTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
 import { Row, Col } from 'antd/lib/grid';
 import Popover from 'antd/lib/popover';
@@ -116,11 +117,11 @@ const mapDispatchToProps = {
     disableImageFilter: disableImageFilterAction,
 };
 
-class OpenCVControlComponent extends React.PureComponent<Props & DispatchToProps, State> {
+class OpenCVControlComponent extends React.PureComponent<Props & DispatchToProps & WithTranslation, State> {
     private activeTool: IntelligentScissors | null;
     private latestPoints: [number, number][];
 
-    public constructor(props: Props & DispatchToProps) {
+    public constructor(props: Props & DispatchToProps & WithTranslation) {
         super(props);
         const { labels, defaultApproxPolyAccuracy } = props;
         this.activeTool = null;
@@ -337,7 +338,7 @@ class OpenCVControlComponent extends React.PureComponent<Props & DispatchToProps
                 </Row>
                 <Row justify='start' className='cvat-opencv-drawing-tools'>
                     <Col>
-                        <CVATTooltip title='Intelligent scissors' className='cvat-opencv-drawing-tool'>
+                        <CVATTooltip title={this.props.t('annotation.controls.intelligentScissors')} className='cvat-opencv-drawing-tool'>
                             <Button
                                 className='cvat-opencv-scissors-tool-button'
                                 onClick={() => {
@@ -383,7 +384,7 @@ class OpenCVControlComponent extends React.PureComponent<Props & DispatchToProps
         return (
             <Row justify='start'>
                 <Col>
-                    <CVATTooltip title='Histogram equalization' className='cvat-opencv-image-tool'>
+                    <CVATTooltip title={this.props.t('annotation.controls.histogramEqualization')} className='cvat-opencv-image-tool'>
                         <Button
                             className={
                                 hasFilter(filters, ImageFilterAlias.HISTOGRAM_EQUALIZATION) ?
@@ -433,7 +434,7 @@ class OpenCVControlComponent extends React.PureComponent<Props & DispatchToProps
                 </Row>
                 <Row justify='start'>
                     <Col>
-                        <Text className='cvat-text-color'>Tracker</Text>
+                        <Text className='cvat-text-color'>{this.props.t('annotation.controls.tracker')}</Text>
                     </Col>
                 </Row>
                 <Row align='middle' justify='center'>
@@ -586,7 +587,7 @@ class OpenCVControlComponent extends React.PureComponent<Props & DispatchToProps
                         }
                     }}
                 >
-                    <CVATTooltip title='OpenCV tools' placement='right'>
+                    <CVATTooltip title={this.props.t('annotation.controls.opencvTools')} placement='right'>
                         <Icon {...dynamicIconProps} component={OpenCVIcon} />
                     </CVATTooltip>
                 </CustomPopover>
@@ -603,4 +604,4 @@ class OpenCVControlComponent extends React.PureComponent<Props & DispatchToProps
     }
 }
 
-export default connect(mapStateToProps, mapDispatchToProps)(OpenCVControlComponent);
+export default withTranslation()(connect(mapStateToProps, mapDispatchToProps)(OpenCVControlComponent));

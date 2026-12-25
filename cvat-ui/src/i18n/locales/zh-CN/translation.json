@@ -144,7 +144,11 @@
       "frames": "帧",
       "fitViews": "适应视图",
       "addContextImage": "添加上下文图像",
-      "reloadLayout": "重新加载布局"
+      "reloadLayout": "重新加载布局",
+      "opencvTools": "OpenCV 工具",
+      "intelligentScissors": "智能剪刀",
+      "histogramEqualization": "直方图均衡化",
+      "tracker": "跟踪器"
     },
     "contextMenu": {
       "openIssue": "打开问题…",
@@ -275,6 +279,23 @@
       "noObjectsFound": "未找到对象",
       "cantPlaceTag": "无法在此帧放置标签",
       "tagLabel": "标签："
+    },
+    "actions": {
+      "appliedToCurrentObject": "所选操作将应用于当前对象",
+      "appliedToSelectedObjects": "所选操作将应用于 {{count}} 个选中的对象",
+      "actionsAllowExecuting": "操作可对",
+      "filtered": "已过滤的",
+      "annotations": "标注执行某些算法。",
+      "selectAction": "选择操作",
+      "specifyFrames": "指定要应用操作的帧 ",
+      "startingFromFrame": "从帧 ",
+      "upToFrame": "到帧 ",
+      "orChoosePredefined": "或选择预定义选项 ",
+      "currentFrame": "当前帧",
+      "allFrames": "所有帧",
+      "fromCurrent": "从当前",
+      "upToCurrent": "到当前",
+      "setupParameters": "设置操作参数 "
     },
     "appearance": {
       "appearance": "外观",

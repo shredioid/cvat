@@ -144,7 +144,11 @@
       "frames": "Frames",
       "fitViews": "Fit views",
       "addContextImage": "Add context image",
-      "reloadLayout": "Reload layout"
+      "reloadLayout": "Reload layout",
+      "opencvTools": "OpenCV tools",
+      "intelligentScissors": "Intelligent scissors",
+      "histogramEqualization": "Histogram equalization",
+      "tracker": "Tracker"
     },
     "contextMenu": {
       "openIssue": "Open an issue ...",
@@ -275,6 +279,23 @@
       "noObjectsFound": "No objects found",
       "cantPlaceTag": "Can't place tag on this frame.",
       "tagLabel": "Tag label:"
+    },
+    "actions": {
+      "appliedToCurrentObject": "Selected action will be applied to the current object",
+      "appliedToSelectedObjects": "Selected action will be applied to {{count}} selected objects",
+      "actionsAllowExecuting": "Actions allow executing certain algorithms on ",
+      "filtered": "filtered",
+      "annotations": "annotations.",
+      "selectAction": "Select action",
+      "specifyFrames": "Specify frames to apply the action ",
+      "startingFromFrame": "Starting from frame ",
+      "upToFrame": "up to frame ",
+      "orChoosePredefined": "Or choose one of predefined options ",
+      "currentFrame": "Current frame",
+      "allFrames": "All frames",
+      "fromCurrent": "From current",
+      "upToCurrent": "Up to current",
+      "setupParameters": "Setup action parameters "
     },
     "appearance": {
       "appearance": "Appearance",
