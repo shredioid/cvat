@@ -518,7 +518,8 @@
       "cameraZoomOut": "相机缩小",
       "cameraZoomOutDesc": "执行缩小",
       "createNewTag": "创建新标签",
-      "createNewTagDesc": "创建与相应类别对应的新标签。类别可在标签标注侧栏中设置"
+      "createNewTagDesc": "创建与相应类别对应的新标签。类别可在标签标注侧栏中设置",
+      "shortcutsForLabels": "标签快捷键："
     },
     "filters": {
       "label": "标签",

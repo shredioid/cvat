@@ -518,7 +518,8 @@
       "cameraZoomOut": "Camera Zoom Out",
       "cameraZoomOutDesc": "Performs zoom out",
       "createNewTag": "Create a new tag",
-      "createNewTagDesc": "Create a new tag with corresponding class. The class may be setup in tag annotation sidebar"
+      "createNewTagDesc": "Create a new tag with corresponding class. The class may be setup in tag annotation sidebar",
+      "shortcutsForLabels": "Shortcuts for labels:"
     },
     "filters": {
       "label": "Label",
