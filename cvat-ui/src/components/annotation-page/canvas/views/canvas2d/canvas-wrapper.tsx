@@ -7,6 +7,7 @@ import './styles.scss';
 
 import React from 'react';
 import { withTranslation, WithTranslation } from 'react-i18next';
+import i18n from 'i18n';
 import { connect } from 'react-redux';
 import Spin from 'antd/lib/spin';
 import Popover from 'antd/lib/popover';
@@ -304,26 +305,26 @@ function mapStateToProps(state: CombinedState): StateToProps {
 
 const componentShortcuts = {
     SWITCH_AUTOMATIC_BORDERING: {
-        name: 'Toggle snap to contour',
-        description: 'Toggle automatic snap to contour for polygons and polylines during drawing/editing',
+        name: i18n.t('annotation.shortcuts.toggleSnapToContour'),
+        description: i18n.t('annotation.shortcuts.toggleSnapToContourDesc'),
         sequences: [],
         scope: ShortcutScope.STANDARD_WORKSPACE,
     },
     SWITCH_SNAP_TO_POINT: {
-        name: 'Toggle snap to point',
-        description: 'Toggle automatic snapping to nearby points',
+        name: i18n.t('annotation.shortcuts.toggleSnapToPoint'),
+        description: i18n.t('annotation.shortcuts.toggleSnapToPointDesc'),
         sequences: [],
         scope: ShortcutScope.STANDARD_WORKSPACE,
     },
     NEXT_OBJECT: {
-        name: 'Next object',
-        description: 'Go to the next object and center it on the canvas',
+        name: i18n.t('annotation.shortcuts.nextObject'),
+        description: i18n.t('annotation.shortcuts.nextObjectDesc'),
         sequences: ['tab'],
         scope: ShortcutScope.ANNOTATION_PAGE,
     },
     PREVIOUS_OBJECT: {
-        name: 'Previous object',
-        description: 'Go to the previous object and center it on the canvas',
+        name: i18n.t('annotation.shortcuts.previousObject'),
+        description: i18n.t('annotation.shortcuts.previousObjectDesc'),
         sequences: ['shift+tab'],
         scope: ShortcutScope.ANNOTATION_PAGE,
     },

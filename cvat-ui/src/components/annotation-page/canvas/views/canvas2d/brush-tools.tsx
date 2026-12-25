@@ -6,6 +6,7 @@ import './brush-toolbox-styles.scss';
 
 import React, { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import i18n from 'i18n';
 import ReactDOM from 'react-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import Button from 'antd/lib/button';
@@ -42,29 +43,29 @@ const DraggableArea = (
 
 const componentShortcuts = {
     ACTIVATE_BRUSH_TOOL_STANDARD_CONTROLS: {
-        name: 'Brush tool',
-        description: 'Activate brush tool on masks drawing toolbox',
+        name: i18n.t('annotation.shortcuts.brushTool'),
+        description: i18n.t('annotation.shortcuts.brushToolDesc'),
         sequences: ['shift+1'],
         scope: ShortcutScope.STANDARD_WORKSPACE_CONTROLS,
         displayWeight: 10,
     },
     ACTIVATE_ERASER_TOOL_STANDARD_CONTROLS: {
-        name: 'Eraser tool',
-        description: 'Activate eraser tool on masks drawing toolbox',
+        name: i18n.t('annotation.shortcuts.eraserTool'),
+        description: i18n.t('annotation.shortcuts.eraserToolDesc'),
         sequences: ['shift+2'],
         scope: ShortcutScope.STANDARD_WORKSPACE_CONTROLS,
         displayWeight: 15,
     },
     ACTIVATE_POLYGON_TOOL_STANDARD_CONTROLS: {
-        name: 'Polygon tool',
-        description: 'Activate polygon tool on masks drawing toolbox',
+        name: i18n.t('annotation.shortcuts.polygonTool'),
+        description: i18n.t('annotation.shortcuts.polygonToolDesc'),
         sequences: ['shift+3'],
         scope: ShortcutScope.STANDARD_WORKSPACE_CONTROLS,
         displayWeight: 20,
     },
     ACTIVATE_POLYGON_REMOVE_TOOL_STANDARD_CONTROLS: {
-        name: 'Polygon remove tool',
-        description: 'Activate polygon remove tool on masks drawing toolbox',
+        name: i18n.t('annotation.shortcuts.polygonRemoveTool'),
+        description: i18n.t('annotation.shortcuts.polygonRemoveToolDesc'),
         sequences: ['shift+4'],
         scope: ShortcutScope.STANDARD_WORKSPACE_CONTROLS,
         displayWeight: 25,

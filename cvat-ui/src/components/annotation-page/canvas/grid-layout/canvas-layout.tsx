@@ -9,6 +9,7 @@ import React, {
     useCallback, useEffect, useImperativeHandle, useRef, useState,
 } from 'react';
 import { useTranslation } from 'react-i18next';
+import i18n from 'i18n';
 import { useSelector } from 'react-redux';
 import RGL, { WidthProvider } from 'react-grid-layout';
 import PropTypes from 'prop-types';
@@ -50,8 +51,8 @@ const ReactGridLayout = WidthProvider(RGL);
 
 const componentShortcuts = {
     TOGGLE_FULL_VIEW: {
-        name: 'Toggle full view',
-        description: 'Expand the hovered view or restore the grid view',
+        name: i18n.t('annotation.shortcuts.toggleFullView'),
+        description: i18n.t('annotation.shortcuts.toggleFullViewDesc'),
         sequences: ['shift+v'],
         scope: ShortcutScope.ANNOTATION_PAGE,
     },

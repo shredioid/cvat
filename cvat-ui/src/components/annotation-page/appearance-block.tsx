@@ -5,6 +5,7 @@
 
 import React, { Dispatch } from 'react';
 import { useTranslation } from 'react-i18next';
+import i18n from 'i18n';
 import { AnyAction } from 'redux';
 import { connect } from 'react-redux';
 import Text from 'antd/lib/typography/Text';
@@ -36,14 +37,14 @@ import { subKeyMap } from 'utils/component-subkeymap';
 
 const componentShortcuts = {
     SWITCH_COLOR_BY_APPEARANCE: {
-        name: 'Switch objects appearance setting "Color by"',
-        description: 'Objects color mode may be by object, label, or group',
+        name: i18n.t('annotation.shortcuts.switchColorBy'),
+        description: i18n.t('annotation.shortcuts.switchColorByDesc'),
         sequences: [],
         scope: ShortcutScope.ANNOTATION_PAGE,
     },
     TOGGLE_SHOW_BITMAP_APPEARANCE: {
-        name: 'Switch objects appearance setting "Show bitmap"',
-        description: 'Show or hide the bitmap layer on the canvas',
+        name: i18n.t('annotation.shortcuts.switchShowBitmap'),
+        description: i18n.t('annotation.shortcuts.switchShowBitmapDesc'),
         sequences: [],
         scope: ShortcutScope.ANNOTATION_PAGE,
     },
