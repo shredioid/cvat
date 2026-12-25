@@ -6,6 +6,7 @@
 import './styles.scss';
 
 import React from 'react';
+import { withTranslation, WithTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
 import Spin from 'antd/lib/spin';
 import Popover from 'antd/lib/popover';
@@ -438,7 +439,7 @@ function mapDispatchToProps(dispatch: any): DispatchToProps {
 
 type Props = StateToProps & DispatchToProps;
 
-class CanvasWrapperComponent extends React.PureComponent<Props> {
+class CanvasWrapperComponent extends React.PureComponent<Props & WithTranslation> {
     private debouncedUpdate = debounce(this.updateCanvas.bind(this), 250, { leading: true });
     private canvasTipsRef = React.createRef<CanvasTipsComponent>();
 
@@ -1212,7 +1213,7 @@ class CanvasWrapperComponent extends React.PureComponent<Props> {
                                 } catch (error: any) {
                                     notification.error({
                                         description: error.toString(),
-                                        message: 'Image processing error occurred',
+                                        message: this.props.t('annotation.controls.imageProcessingError'),
                                         className: 'cvat-notification-notice-image-processing-error',
                                     });
                                 }
@@ -1443,4 +1444,4 @@ class CanvasWrapperComponent extends React.PureComponent<Props> {
     }
 }
 
-export default connect(mapStateToProps, mapDispatchToProps)(CanvasWrapperComponent);
+export default withTranslation()(connect(mapStateToProps, mapDispatchToProps)(CanvasWrapperComponent));

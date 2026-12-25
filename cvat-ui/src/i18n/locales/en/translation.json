@@ -189,7 +189,8 @@
       "fullscreen": "Fullscreen",
       "guide": "Guide",
       "info": "Info",
-      "filters": "Filters"
+      "filters": "Filters",
+      "imageProcessingError": "Image processing error occurred"
     },
     "contextMenu": {
       "openIssue": "Open an issue ...",

@@ -189,7 +189,8 @@
       "fullscreen": "全屏",
       "guide": "指南",
       "info": "信息",
-      "filters": "过滤器"
+      "filters": "过滤器",
+      "imageProcessingError": "图像处理出错"
     },
     "contextMenu": {
       "openIssue": "打开问题…",
