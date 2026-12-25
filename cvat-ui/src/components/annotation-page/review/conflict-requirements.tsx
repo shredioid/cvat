@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import Button from 'antd/lib/button';
 import Text from 'antd/lib/typography/Text';
@@ -20,6 +21,7 @@ const COLLAPSED_REQUIREMENT_COUNT = 3;
 
 export default function ConflictRequirements(props: Readonly<Props>): JSX.Element {
     const { job, requirements } = props;
+    const { t } = useTranslation();
     const [expanded, setExpanded] = useState(false);
     const overrides = useSelector((state: CombinedState) => (
         state.plugins.overridableComponents.annotationPage.conflictRequirement
@@ -29,7 +31,7 @@ export default function ConflictRequirements(props: Readonly<Props>): JSX.Elemen
 
     return (
         <div className='cvat-conflict-requirements'>
-            <Text type='secondary'>Requirements:</Text>
+            <Text type='secondary'>{t('annotation.review.requirements')}</Text>
             <div className='cvat-conflict-requirement-list'>
                 {visibleRequirements.map((requirement) => (
                     <CVATTooltip key={requirement.id} title={requirement.name}>
@@ -49,7 +51,7 @@ export default function ConflictRequirements(props: Readonly<Props>): JSX.Elemen
                     aria-expanded={expanded}
                     onClick={() => setExpanded(!expanded)}
                 >
-                    {expanded ? 'Show less' : `Show all (${requirements.length})`}
+                    {expanded ? t('annotation.review.showLess') : t('annotation.review.showAll', { count: requirements.length })}
                 </Button>
             )}
         </div>

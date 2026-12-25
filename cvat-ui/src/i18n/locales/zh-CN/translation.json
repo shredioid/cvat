@@ -232,7 +232,11 @@
       "typeComment": "在此输入评论…",
       "noCommentsFound": "暂无评论",
       "issue": "问题",
-      "issueNumber": "问题 #{{id}}"
+      "issueNumber": "问题 #{{id}}",
+      "requirements": "要求：",
+      "moreInIssues": "另有 {{count}} 项见问题列表",
+      "showLess": "收起",
+      "showAll": "显示全部 ({{count}})"
     },
     "search": {
       "typeToSearch": "输入以搜索",

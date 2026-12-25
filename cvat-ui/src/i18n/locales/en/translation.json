@@ -232,7 +232,11 @@
       "typeComment": "Type a comment here…",
       "noCommentsFound": "No comments found",
       "issue": "Issue",
-      "issueNumber": "Issue #{{id}}"
+      "issueNumber": "Issue #{{id}}",
+      "requirements": "Requirements:",
+      "moreInIssues": "{{count}} more in Issues",
+      "showLess": "Show less",
+      "showAll": "Show all ({{count}})"
     },
     "search": {
       "typeToSearch": "Type to search",
