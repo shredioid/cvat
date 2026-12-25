@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Row, Col } from 'antd/lib/grid';
 import Button from 'antd/lib/button';
 import InputNumber from 'antd/lib/input-number';
@@ -57,12 +58,13 @@ function DrawShapePopoverComponent(props: Props): JSX.Element {
         onChangeSimplifyPoly,
         jobInstance,
     } = props;
+    const { t } = useTranslation();
 
     const is2D = jobInstance.dimension === DimensionType.DIMENSION_2D;
     const simplifyDisabled = typeof numberOfPoints !== 'undefined';
     const simplifyTooltip = simplifyDisabled ?
-        'Simplification is unavailable when a predefined number of points is set' :
-        'Automatically start polygon/polyline simplification after shape is drawn';
+        t('annotation.controls.simplifyUnavailable') :
+        t('annotation.controls.simplifyAuto');
 
     return (
         <div className='cvat-draw-shape-popover-content'>
@@ -73,7 +75,7 @@ function DrawShapePopoverComponent(props: Props): JSX.Element {
             </Row>
             <Row justify='start'>
                 <Col>
-                    <Text className='cvat-text-color'>Label</Text>
+                    <Text className='cvat-text-color'>{t('annotation.controls.label')}</Text>
                 </Col>
             </Row>
             <Row justify='center'>
@@ -90,7 +92,7 @@ function DrawShapePopoverComponent(props: Props): JSX.Element {
                 <>
                     <Row>
                         <Col>
-                            <Text className='cvat-text-color'> Drawing method </Text>
+                            <Text className='cvat-text-color'>{t('annotation.controls.drawingMethod')}</Text>
                         </Col>
                     </Row>
                     <Row className='cvat-draw-shape-popover-drawing-method'>
@@ -101,11 +103,11 @@ function DrawShapePopoverComponent(props: Props): JSX.Element {
                                 onChange={onChangeRectDrawingMethod}
                             >
                                 <Radio.Button value={RectDrawingMethod.CLASSIC}>
-                                    2 Points
+                                    {t('annotation.controls.twoPoints')}
                                 </Radio.Button>
                                 {shapeType === ShapeType.RECTANGLE && (
                                     <Radio.Button value={RectDrawingMethod.EXTREME_POINTS}>
-                                        4 Points
+                                        {t('annotation.controls.fourPoints')}
                                     </Radio.Button>
                                 )}
                                 <CVATTooltip
@@ -120,7 +122,7 @@ function DrawShapePopoverComponent(props: Props): JSX.Element {
                                     <Radio.Button
                                         value={RectDrawingMethod.ROTATED_POINTS}
                                     >
-                                        Rotated
+                                        {t('annotation.controls.rotated')}
                                     </Radio.Button>
                                 </CVATTooltip>
                             </Radio.Group>
@@ -132,7 +134,7 @@ function DrawShapePopoverComponent(props: Props): JSX.Element {
                 <>
                     <Row>
                         <Col>
-                            <Text className='cvat-text-color'> Drawing method </Text>
+                            <Text className='cvat-text-color'>{t('annotation.controls.drawingMethod')}</Text>
                         </Col>
                     </Row>
                     <Row justify='space-around'>
@@ -143,10 +145,10 @@ function DrawShapePopoverComponent(props: Props): JSX.Element {
                                 onChange={onChangeCuboidDrawingMethod}
                             >
                                 <Radio value={CuboidDrawingMethod.CLASSIC} style={{ width: 'auto' }}>
-                                    From rectangle
+                                    {t('annotation.controls.fromRectangle')}
                                 </Radio>
                                 <Radio value={CuboidDrawingMethod.CORNER_POINTS} style={{ width: 'auto' }}>
-                                    By 4 Points
+                                    {t('annotation.controls.byFourPoints')}
                                 </Radio>
                             </Radio.Group>
                         </Col>
@@ -157,7 +159,7 @@ function DrawShapePopoverComponent(props: Props): JSX.Element {
                 <>
                     <Row justify='space-around' align='middle'>
                         <Col span={14}>
-                            <Text className='cvat-text-color'> Number of points: </Text>
+                            <Text className='cvat-text-color'>{t('annotation.controls.numberOfPoints')}</Text>
                         </Col>
                         <Col span={10}>
                             <InputNumber
@@ -182,7 +184,7 @@ function DrawShapePopoverComponent(props: Props): JSX.Element {
                         <CVATTooltip title={simplifyTooltip}>
                             <Row justify='space-around' align='middle'>
                                 <Col span={14}>
-                                    <Text className='cvat-text-color'> Simplify </Text>
+                                    <Text className='cvat-text-color'>{t('annotation.controls.simplify')}</Text>
                                 </Col>
                                 <Col span={10}>
                                     <Switch
@@ -199,16 +201,16 @@ function DrawShapePopoverComponent(props: Props): JSX.Element {
             ) : null}
             <Row justify='space-around'>
                 <Col span={24}>
-                    <CVATTooltip title={`Press ${repeatShapeShortcut} to draw again`}>
-                        <Button className={`cvat-draw-${shapeType}-shape-button`} onClick={onDrawShape}>Shape</Button>
+                    <CVATTooltip title={t('annotation.controls.pressToDrawAgain', { shortcut: repeatShapeShortcut })}>
+                        <Button className={`cvat-draw-${shapeType}-shape-button`} onClick={onDrawShape}>{t('annotation.controls.shape')}</Button>
                     </CVATTooltip>
                     {shapeType !== ShapeType.MASK && (
-                        <CVATTooltip title={`Press ${repeatShapeShortcut} to draw again`}>
+                        <CVATTooltip title={t('annotation.controls.pressToDrawAgain', { shortcut: repeatShapeShortcut })}>
                             <Button
                                 className={`cvat-draw-${shapeType}-track-button`}
                                 onClick={onDrawTrack}
                             >
-                                Track
+                                {t('annotation.controls.track')}
                             </Button>
                         </CVATTooltip>
                     )}

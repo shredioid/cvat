@@ -5,6 +5,7 @@
 import './brush-toolbox-styles.scss';
 
 import React, { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import ReactDOM from 'react-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import Button from 'antd/lib/button';
@@ -73,6 +74,7 @@ registerComponentShortcuts(componentShortcuts);
 
 const MIN_BRUSH_SIZE = 1;
 function BrushTools(): React.ReactPortal | null {
+    const { t } = useTranslation();
     const dispatch = useDispatch();
     const {
         defaultLabelID, visible, canvasInstance, labels, activeObjectHidden, keyMap, normalizedKeyMap,
@@ -352,7 +354,7 @@ function BrushTools(): React.ReactPortal | null {
                 />
             </CVATTooltip>
             { ['brush', 'eraser'].includes(currentTool) ? (
-                <CVATTooltip title='Brush size [Hold Alt + Right Mouse Click + Drag Left/Right]'>
+                <CVATTooltip title={t('annotation.controls.brushSize')}>
                     <InputNumber
                         className='cvat-brush-tools-brush-size'
                         value={brushSize}
@@ -367,8 +369,8 @@ function BrushTools(): React.ReactPortal | null {
             ) : null}
             { ['brush', 'eraser'].includes(currentTool) ? (
                 <Select value={brushForm} onChange={(value: 'circle' | 'square') => setBrushForm(value)}>
-                    <Select.Option value='circle'>Circle</Select.Option>
-                    <Select.Option value='square'>Square</Select.Option>
+                    <Select.Option value='circle'>{t('annotation.controls.circle')}</Select.Option>
+                    <Select.Option value='square'>{t('annotation.controls.square')}</Select.Option>
                 </Select>
             ) : null}
             <Button

@@ -8,6 +8,7 @@ import 'react-grid-layout/css/styles.css';
 import React, {
     useCallback, useEffect, useImperativeHandle, useRef, useState,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import RGL, { WidthProvider } from 'react-grid-layout';
 import PropTypes from 'prop-types';
@@ -174,6 +175,7 @@ interface Props {
 }
 
 function CanvasLayout({ type, layoutRef }: Props): JSX.Element {
+    const { t } = useTranslation();
     const {
         relatedFiles,
         canvasInstance,
@@ -288,7 +290,7 @@ function CanvasLayout({ type, layoutRef }: Props): JSX.Element {
     const showCommonSetups = Boolean(relatedFiles) || children.length > 1;
     const commonSetups = (
         <div className='cvat-grid-layout-common-setups'>
-            <CVATTooltip title='Fit views'>
+            <CVATTooltip title={t('annotation.controls.fitViews')}>
                 <PicCenterOutlined
                     onClick={() => {
                         setLayoutConfig(fitLayout(type as DimensionType, layoutConfig));
@@ -296,7 +298,7 @@ function CanvasLayout({ type, layoutRef }: Props): JSX.Element {
                     }}
                 />
             </CVATTooltip>
-            <CVATTooltip title='Add context image'>
+            <CVATTooltip title={t('annotation.controls.addContextImage')}>
                 <PlusOutlined
                     style={{
                         pointerEvents: !relatedFiles ? 'none' : undefined,
@@ -335,7 +337,7 @@ function CanvasLayout({ type, layoutRef }: Props): JSX.Element {
                     }}
                 />
             </CVATTooltip>
-            <CVATTooltip title='Reload layout'>
+            <CVATTooltip title={t('annotation.controls.reloadLayout')}>
                 <ReloadOutlined onClick={() => {
                     setLayoutConfig([...getLayout()]);
                     window.dispatchEvent(new Event('resize'));
