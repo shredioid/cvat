@@ -5,6 +5,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import i18n from 'i18n';
 import { connect } from 'react-redux';
 import { MenuFoldOutlined, MenuUnfoldOutlined } from '@ant-design/icons';
 import Layout, { SiderProps } from 'antd/lib/layout';
@@ -55,44 +56,44 @@ interface LabelAttrMap {
 
 const componentShortcuts = {
     NEXT_ATTRIBUTE: {
-        name: 'Next attribute',
-        description: 'Go to the next attribute',
+        name: i18n.t('annotation.shortcuts.nextAttribute'),
+        description: i18n.t('annotation.shortcuts.nextAttributeDesc'),
         sequences: ['down'],
         scope: ShortcutScope.ATTRIBUTE_ANNOTATION_WORKSPACE,
     },
     PREVIOUS_ATTRIBUTE: {
-        name: 'Previous attribute',
-        description: 'Go to the previous attribute',
+        name: i18n.t('annotation.shortcuts.previousAttribute'),
+        description: i18n.t('annotation.shortcuts.previousAttributeDesc'),
         sequences: ['up'],
         scope: ShortcutScope.ATTRIBUTE_ANNOTATION_WORKSPACE,
     },
     SWITCH_LOCK: {
-        name: 'Lock/unlock an object',
-        description: 'Change locked state for an active object',
+        name: i18n.t('annotation.shortcuts.lockUnlockObject'),
+        description: i18n.t('annotation.shortcuts.lockUnlockObjectDesc'),
         sequences: ['l'],
         scope: ShortcutScope.OBJECTS_SIDEBAR,
     },
     SWITCH_OCCLUDED: {
-        name: 'Switch occluded',
-        description: 'Change occluded property for an active object',
+        name: i18n.t('annotation.shortcuts.switchOccluded'),
+        description: i18n.t('annotation.shortcuts.switchOccludedDesc'),
         sequences: ['q', '/'],
         scope: ShortcutScope.OBJECTS_SIDEBAR,
     },
     SWITCH_PINNED: {
-        name: 'Switch pinned property',
-        description: 'Change pinned property for an active object',
+        name: i18n.t('annotation.shortcuts.switchPinned'),
+        description: i18n.t('annotation.shortcuts.switchPinnedDesc'),
         sequences: ['p'],
         scope: ShortcutScope.OBJECTS_SIDEBAR,
     },
     NEXT_KEY_FRAME: {
-        name: 'Next keyframe',
-        description: 'Go to the next keyframe of an active track',
+        name: i18n.t('annotation.shortcuts.nextKeyframe'),
+        description: i18n.t('annotation.shortcuts.nextKeyframeDesc'),
         sequences: ['r'],
         scope: ShortcutScope.OBJECTS_SIDEBAR,
     },
     PREV_KEY_FRAME: {
-        name: 'Previous keyframe',
-        description: 'Go to the previous keyframe of an active track',
+        name: i18n.t('annotation.shortcuts.previousKeyframe'),
+        description: i18n.t('annotation.shortcuts.previousKeyframeDesc'),
         sequences: ['e'],
         scope: ShortcutScope.OBJECTS_SIDEBAR,
     },

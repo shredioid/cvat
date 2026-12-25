@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 
 import React from 'react';
+import i18n from 'i18n';
 import Icon from '@ant-design/icons';
 import classNames from 'classnames';
 import { useDispatch, useSelector } from 'react-redux';
@@ -25,8 +26,8 @@ export interface Props {
 
 const componentShortcuts: Record<string, KeyMapItem> = {
     TOGGLE_CAMERA_RAY: {
-        name: 'Create camera rays',
-        description: 'Create rays by clicking calibrated related images',
+        name: i18n.t('annotation.shortcuts.createCameraRays'),
+        description: i18n.t('annotation.shortcuts.createCameraRaysDesc'),
         sequences: ['alt+b'],
         scope: ShortcutScope['3D_ANNOTATION_WORKSPACE_CONTROLS'],
     },

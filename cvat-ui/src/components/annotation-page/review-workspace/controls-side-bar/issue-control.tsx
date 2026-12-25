@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT
 
 import React, { useState } from 'react';
+import i18n from 'i18n';
 import Icon from '@ant-design/icons';
 
 import { ActiveControl, CombinedState } from 'reducers';
@@ -26,8 +27,8 @@ interface Props {
 
 const componentShortcuts = {
     OPEN_REVIEW_ISSUE: {
-        name: 'Open an issue',
-        description: 'Create a new issues in the review workspace',
+        name: i18n.t('annotation.shortcuts.openIssue'),
+        description: i18n.t('annotation.shortcuts.openIssueDesc'),
         sequences: ['n'],
         scope: ShortcutScope.REVIEW_WORKSPACE_CONTROLS,
     },

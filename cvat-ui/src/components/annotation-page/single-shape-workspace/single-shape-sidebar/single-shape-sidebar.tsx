@@ -9,6 +9,7 @@ import React, {
     useCallback, useEffect, useReducer, useRef,
 } from 'react';
 import { useTranslation } from 'react-i18next';
+import i18n from 'i18n';
 import Layout, { SiderProps } from 'antd/lib/layout';
 import { Row, Col } from 'antd/lib/grid';
 import Text from 'antd/lib/typography/Text';
@@ -190,27 +191,26 @@ const reducer = (state: State, action: ActionUnion<typeof actionCreators>): Stat
 
 const componentShortcuts = {
     SWITCH_DRAW_MODE_SINGLE_SHAPE: {
-        name: 'Draw mode',
-        description:
-            'Repeat the latest procedure of drawing with the same parameters',
+        name: i18n.t('annotation.shortcuts.drawMode'),
+        description: i18n.t('annotation.shortcuts.drawModeDesc'),
         sequences: ['n'],
         scope: ShortcutScope.SINGLE_SHAPE_ANNOTATION_WORKSPACE,
     },
     CANCEL_SINGLE_SHAPE: {
-        name: 'Cancel',
-        description: 'Cancel any active canvas mode',
+        name: i18n.t('common.cancel'),
+        description: i18n.t('annotation.shortcuts.cancelDesc'),
         sequences: ['esc'],
         scope: ShortcutScope.SINGLE_SHAPE_ANNOTATION_WORKSPACE,
     },
     DELETE_OBJECT_SINGLE_SHAPE: {
-        name: 'Delete object',
-        description: 'Delete an active object. Use shift to force delete of locked objects',
+        name: i18n.t('annotation.shortcuts.deleteObject'),
+        description: i18n.t('annotation.shortcuts.deleteObjectDesc'),
         sequences: ['del', 'shift+del'],
         scope: ShortcutScope.SINGLE_SHAPE_ANNOTATION_WORKSPACE,
     },
     HIDE_MASK_SINGLE_SHAPE: {
-        name: 'Hide mask',
-        description: 'Hide currently edited mask',
+        name: i18n.t('annotation.shortcuts.hideMask'),
+        description: i18n.t('annotation.shortcuts.hideMaskDesc'),
         sequences: ['h'],
         scope: ShortcutScope.SINGLE_SHAPE_ANNOTATION_WORKSPACE,
     },
