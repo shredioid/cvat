@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 
 import React from 'react';
+import { withTranslation, WithTranslation } from 'react-i18next';
 import Button from 'antd/lib/button';
 import CVATMarkdown from 'components/common/cvat-markdown';
 
@@ -14,8 +15,8 @@ interface State {
     hiddenHints: Record<string, boolean>;
 }
 
-export default class CanvasTipsComponent extends React.PureComponent<{}, State> {
-    public constructor(props: {}) {
+class CanvasTipsComponent extends React.PureComponent<WithTranslation, State> {
+    public constructor(props: WithTranslation) {
         super(props);
         let hiddenHints = {};
         try {
@@ -54,7 +55,7 @@ export default class CanvasTipsComponent extends React.PureComponent<{}, State> 
                             className='cvat-canvas-hints-hide-button'
                             type='link'
                         >
-                            Hide
+                            {this.props.t('annotation.objectsSideBar.hide')}
                         </Button>
                     )}
                 </div>
@@ -66,3 +67,5 @@ export default class CanvasTipsComponent extends React.PureComponent<{}, State> 
         );
     }
 }
+
+export default withTranslation()(CanvasTipsComponent);

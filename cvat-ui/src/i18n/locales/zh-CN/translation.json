@@ -154,7 +154,10 @@
       "selectModel": "选择模型",
       "convertMasksToPolygons": "将掩膜转换为多边形",
       "startWithBoundingBox": "以边界框开始",
-      "makingServerRequest": "正在向服务器发送请求"
+      "makingServerRequest": "正在向服务器发送请求",
+      "simplifyThresholdHint": "数值越低，形状越简单、点越少；数值越高，保留的细节和点越多",
+      "threshold": "阈值",
+      "initializingContour": "正在初始化轮廓工具..."
     },
     "contextMenu": {
       "openIssue": "打开问题…",

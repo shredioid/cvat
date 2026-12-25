@@ -154,7 +154,10 @@
       "selectModel": "Select a model",
       "convertMasksToPolygons": "Convert masks to polygons",
       "startWithBoundingBox": "Start with a bounding box",
-      "makingServerRequest": "Making a server request"
+      "makingServerRequest": "Making a server request",
+      "simplifyThresholdHint": "Lower values create simpler shapes with fewer points. Higher values preserve more detail and points.",
+      "threshold": "threshold",
+      "initializingContour": "Initializing contour utilities.."
     },
     "contextMenu": {
       "openIssue": "Open an issue ...",
