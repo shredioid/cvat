@@ -125,8 +125,8 @@ export default function SelectionContextMenu(): JSX.Element | null {
         ),
     );
     const labelSelectorDisabledReason = !applicableLabels.length ?
-        'No label can be applied to every selected object' :
-        'Labels cannot be changed for locked, ground truth, or skeleton objects';
+        t('annotation.selection.noLabelApplicable') :
+        t('annotation.selection.labelsCannotBeChanged');
     const lockSelection = getSelectionToggleState(selectedStates, 'lock');
     const pinSelection = getSelectionToggleState(selectedStates, 'pinned');
     const occludedSelection = getSelectionToggleState(selectedStates, 'occluded');
@@ -135,11 +135,11 @@ export default function SelectionContextMenu(): JSX.Element | null {
     const groupSelectionDisabled = !selectionGroupState.canGroup;
     const groupSelectionDisabledReason = selectionGroupState.disabledReason || (
         selectionGroupState.alreadyInSameGroup ?
-            'Selected objects are already in the same group' : 'Select at least two objects to group'
+            t('annotation.controls.objectsAlreadyInSameGroup') : t('annotation.controls.selectAtLeastTwoToGroup')
     );
     const ungroupSelectionDisabled = !selectionGroupState.canUngroup;
     const ungroupSelectionDisabledReason = selectionGroupState.disabledReason ||
-        'No selected objects are grouped';
+        t('annotation.controls.noObjectsGrouped');
     const selectionKindsMap = new Map<string, { count: number; shapeType: ShapeType; objectType: ObjectType }>();
     for (const state of selectedStates) {
         const key = `${state.shapeType}:${state.objectType}`;
@@ -410,7 +410,7 @@ export default function SelectionContextMenu(): JSX.Element | null {
             </Row>
             <div className='cvat-canvas-selected-objects-quick-actions'>
                 <CVATTooltip title={lockSelection.disabledReason || (
-                    lockSelection.active ? 'Unlock selection' : 'Lock selection'
+                    lockSelection.active ? t('annotation.selection.unlockSelection') : t('annotation.selection.lockSelection')
                 )}
                 >
                     <span>
@@ -420,7 +420,9 @@ export default function SelectionContextMenu(): JSX.Element | null {
                             className={lockSelection.active ?
                                 'cvat-object-item-button-lock-enabled' : 'cvat-object-item-button-lock'}
                             disabled={!!lockSelection.disabledReason}
-                            aria-label={lockSelection.active ? 'Unlock selection' : 'Lock selection'}
+                            aria-label={lockSelection.active ?
+                                t('annotation.selection.unlockSelection') :
+                                t('annotation.selection.lockSelection')}
                             icon={lockSelection.active ? <LockFilled /> : <UnlockOutlined />}
                             onClick={(): void => {
                                 updateSelection(prepareSelectionToggle(selectedStates, 'lock'));
@@ -429,7 +431,9 @@ export default function SelectionContextMenu(): JSX.Element | null {
                     </span>
                 </CVATTooltip>
                 <CVATTooltip title={occludedSelection.disabledReason || `${
-                    occludedSelection.active ? 'Unocclude selection' : 'Occlude selection'
+                    occludedSelection.active ?
+                        t('annotation.selection.unoccludeSelection') :
+                        t('annotation.selection.occludeSelection')
                 } ${normalizedKeyMap.SWITCH_OCCLUDED}`}
                 >
                     <span>
@@ -439,7 +443,9 @@ export default function SelectionContextMenu(): JSX.Element | null {
                             className={occludedSelection.active ?
                                 'cvat-object-item-button-occluded-enabled' : 'cvat-object-item-button-occluded'}
                             disabled={!!occludedSelection.disabledReason}
-                            aria-label={occludedSelection.active ? 'Unocclude selection' : 'Occlude selection'}
+                            aria-label={occludedSelection.active ?
+                                t('annotation.selection.unoccludeSelection') :
+                                t('annotation.selection.occludeSelection')}
                             icon={occludedSelection.active ? <TeamOutlined /> : <UserOutlined />}
                             onClick={(): void => {
                                 updateSelection(prepareSelectionToggle(selectedStates, 'occluded'));
@@ -448,7 +454,9 @@ export default function SelectionContextMenu(): JSX.Element | null {
                     </span>
                 </CVATTooltip>
                 <CVATTooltip title={hiddenSelection.disabledReason || `${
-                    hiddenSelection.active ? 'Show selection' : 'Hide selection'
+                    hiddenSelection.active ?
+                        t('annotation.selection.showSelection') :
+                        t('annotation.selection.hideSelection')
                 } ${normalizedKeyMap.SWITCH_HIDDEN}`}
                 >
                     <span>
@@ -458,7 +466,9 @@ export default function SelectionContextMenu(): JSX.Element | null {
                             className={hiddenSelection.active ?
                                 'cvat-object-item-button-hidden-enabled' : 'cvat-object-item-button-hidden'}
                             disabled={!!hiddenSelection.disabledReason}
-                            aria-label={hiddenSelection.active ? 'Show selection' : 'Hide selection'}
+                            aria-label={hiddenSelection.active ?
+                                t('annotation.selection.showSelection') :
+                                t('annotation.selection.hideSelection')}
                             icon={hiddenSelection.active ? <EyeInvisibleFilled /> : <EyeOutlined />}
                             onClick={(): void => {
                                 updateSelection(prepareSelectionToggle(selectedStates, 'hidden'));
@@ -467,7 +477,7 @@ export default function SelectionContextMenu(): JSX.Element | null {
                     </span>
                 </CVATTooltip>
                 <CVATTooltip title={pinSelection.disabledReason || (
-                    pinSelection.active ? 'Unpin selection' : 'Pin selection'
+                    pinSelection.active ? t('annotation.selection.unpinSelection') : t('annotation.selection.pinSelection')
                 )}
                 >
                     <span>
@@ -477,7 +487,9 @@ export default function SelectionContextMenu(): JSX.Element | null {
                             className={pinSelection.active ?
                                 'cvat-object-item-button-pinned-enabled' : 'cvat-object-item-button-pinned'}
                             disabled={!!pinSelection.disabledReason}
-                            aria-label={pinSelection.active ? 'Unpin selection' : 'Pin selection'}
+                            aria-label={pinSelection.active ?
+                                t('annotation.selection.unpinSelection') :
+                                t('annotation.selection.pinSelection')}
                             icon={pinSelection.active ? <PushpinFilled /> : <PushpinOutlined />}
                             onClick={(): void => {
                                 updateSelection(prepareSelectionToggle(selectedStates, 'pinned'));

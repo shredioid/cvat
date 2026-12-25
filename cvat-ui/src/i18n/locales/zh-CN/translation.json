@@ -253,7 +253,17 @@
       "noCommonLabels": "无公共标签",
       "deleteSelection": "删除选中",
       "multipleLabels": "多个标签",
-      "selectLabel": "选择标签"
+      "selectLabel": "选择标签",
+      "noLabelApplicable": "没有可应用于所有选中对象的标签",
+      "labelsCannotBeChanged": "锁定、真值或骨架对象的标签无法更改",
+      "unlockSelection": "解锁选中",
+      "lockSelection": "锁定选中",
+      "unoccludeSelection": "取消遮挡选中",
+      "occludeSelection": "遮挡选中",
+      "showSelection": "显示选中",
+      "hideSelection": "隐藏选中",
+      "unpinSelection": "取消固定选中",
+      "pinSelection": "固定选中"
     },
     "removeAnnotations": {
       "title": "移除标注",

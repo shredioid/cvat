@@ -253,7 +253,17 @@
       "noCommonLabels": "No common labels",
       "deleteSelection": "Delete selection",
       "multipleLabels": "Multiple labels",
-      "selectLabel": "Select label"
+      "selectLabel": "Select label",
+      "noLabelApplicable": "No label can be applied to every selected object",
+      "labelsCannotBeChanged": "Labels cannot be changed for locked, ground truth, or skeleton objects",
+      "unlockSelection": "Unlock selection",
+      "lockSelection": "Lock selection",
+      "unoccludeSelection": "Unocclude selection",
+      "occludeSelection": "Occlude selection",
+      "showSelection": "Show selection",
+      "hideSelection": "Hide selection",
+      "unpinSelection": "Unpin selection",
+      "pinSelection": "Pin selection"
     },
     "removeAnnotations": {
       "title": "Remove Annotations",
