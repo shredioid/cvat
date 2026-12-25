@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 
 import React, { useRef, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import ReactDOM from 'react-dom';
 import PropTypes from 'prop-types';
 import Text from 'antd/lib/typography/Text';
@@ -25,6 +26,7 @@ function CanvasWithRef({
     isActive: boolean;
     onClick: () => void;
 }): JSX.Element {
+    const { t } = useTranslation();
     const ref = useRef<HTMLCanvasElement>(null);
     const [failed, setFailed] = useState(false);
     const [loading, setLoading] = useState(true);
@@ -63,7 +65,7 @@ function CanvasWithRef({
         <div className={(isActive ? ['cvat-context-image-gallery-item cvat-context-image-gallery-item-current'] : ['cvat-context-image-gallery-item']).join(' ')}>
             <Text strong className='cvat-context-image-gallery-item-name'>{name}</Text>
             {loading && <Spin size='small' />}
-            {failed && <Text>No data</Text>}
+            {failed && <Text>{t('annotation.workspace.noData')}</Text>}
             <canvas
                 ref={ref}
                 onClick={onClick}
@@ -76,13 +78,14 @@ function ContextImageSelector(props: Props): React.ReactPortal {
     const {
         names, getImage, offset, onChangeOffset, onClose,
     } = props;
+    const { t } = useTranslation();
 
     return ReactDOM.createPortal((
         <div className='cvat-context-image-overlay'>
             <div className='cvat-context-image-gallery'>
                 <div className='cvat-context-image-gallery-header'>
                     <Text>
-                        Click the image to display it as a context image
+                        {t('annotation.workspace.clickImageAsContext')}
                     </Text>
                     <CloseOutlined className='cvat-context-image-close-button' onClick={onClose} />
                 </div>

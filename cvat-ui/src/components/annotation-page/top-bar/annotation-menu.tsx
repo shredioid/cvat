@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT
 
 import React, { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector, useDispatch } from 'react-redux';
 import { useHistory } from 'react-router';
 import Modal from 'antd/lib/modal';
@@ -45,6 +46,7 @@ function AnnotationMenuComponent(props: Props): JSX.Element {
     const {
         removeAnnotationsConfirmComponent: RemoveAnnotationsConfirmComponent = RemoveAnnotationsConfirm,
     } = props;
+    const { t } = useTranslation();
     const dispatch = useDispatch();
     const history = useHistory();
     const jobInstance = useSelector((state: CombinedState) => state.annotation.job.instance as Job);
@@ -69,7 +71,7 @@ function AnnotationMenuComponent(props: Props): JSX.Element {
             message.open({
                 duration: 1,
                 type: 'success',
-                content: 'You tagged the job as completed',
+                content: t('annotation.menu.jobTaggedCompleted'),
                 className: 'cvat-annotation-job-finished-success',
             });
         }));
@@ -85,16 +87,16 @@ function AnnotationMenuComponent(props: Props): JSX.Element {
 
     const changeState = useCallback((state: JobState) => {
         dispatch(updateJobAsync(jobInstance, { state })).then(() => {
-            message.info('Job state updated', 2);
+            message.info(t('annotation.menu.jobStateUpdated'), 2);
         });
     }, [jobInstance]);
 
     const changeJobState = useCallback((state: JobState) => () => {
         Modal.confirm({
-            title: 'Would you like to update current job state?',
-            content: `Job state will be switched to "${state}"`,
-            okText: 'Continue',
-            cancelText: 'Cancel',
+            title: t('annotation.menu.confirmUpdateJobState'),
+            content: t('annotation.menu.jobStateWillSwitch', { state }),
+            okText: t('common.continue'),
+            cancelText: t('common.cancel'),
             className: 'cvat-modal-content-change-job-state',
             onOk: () => changeState(state),
         });
@@ -109,25 +111,25 @@ function AnnotationMenuComponent(props: Props): JSX.Element {
 
     menuItems.push([{
         key: Actions.LOAD_JOB_ANNO,
-        label: 'Upload annotations',
+        label: t('annotation.menu.uploadAnnotations'),
         onClick: uploadAnnotations,
     }, 10]);
 
     menuItems.push([{
         key: Actions.EXPORT_JOB_DATASET,
-        label: 'Export job dataset',
+        label: t('annotation.menu.exportJobDataset'),
         onClick: exportDataset,
     }, 20]);
 
     menuItems.push([{
         key: Actions.REMOVE_ANNOTATIONS,
-        label: 'Remove annotations',
+        label: t('annotation.menu.removeAnnotations'),
         onClick: () => setRemoveAnnotationsConfirmOpen(true),
     }, 30]);
 
     menuItems.push([{
         key: Actions.RUN_ACTIONS,
-        label: 'Run actions',
+        label: t('annotation.menu.runActions'),
         onClick: () => {
             openAnnotationsActionModal();
         },
@@ -135,14 +137,14 @@ function AnnotationMenuComponent(props: Props): JSX.Element {
 
     menuItems.push([{
         key: Actions.OPEN_TASK,
-        label: 'Open the task',
+        label: t('annotation.menu.openTask'),
         onClick: openTask,
     }, 50]);
 
     menuItems.push([{
         key: 'job-state-submenu',
         popupClassName: 'cvat-annotation-menu-job-state-submenu',
-        label: 'Change job state',
+        label: t('annotation.menu.changeJobState'),
         children: [{
             key: `state:${JobState.NEW}`,
             label: JobState.NEW,
@@ -168,13 +170,13 @@ function AnnotationMenuComponent(props: Props): JSX.Element {
 
     menuItems.push([{
         key: Actions.FINISH_JOB,
-        label: 'Finish the job',
+        label: t('annotation.menu.finishJob'),
         onClick: () => {
             Modal.confirm({
-                title: 'Would you like to finish the job?',
-                content: 'It will save annotations and set the job state to "completed"',
-                okText: 'Continue',
-                cancelText: 'Cancel',
+                title: t('annotation.menu.confirmFinishJob'),
+                content: t('annotation.menu.finishJobContent'),
+                okText: t('common.continue'),
+                cancelText: t('common.cancel'),
                 className: 'cvat-modal-content-finish-job',
                 onOk: finishJob,
             });
@@ -212,7 +214,7 @@ function AnnotationMenuComponent(props: Props): JSX.Element {
             >
                 <Button type='link' className='cvat-annotation-header-menu-button cvat-annotation-header-button'>
                     <Icon component={MainMenuIcon} />
-                    Menu
+                    {t('annotation.menu.menu')}
                 </Button>
             </Dropdown>
         </>

@@ -11,6 +11,7 @@
     "search": "搜索…",
     "reset": "重置",
     "close": "关闭",
+    "continue": "继续",
     "loading": "加载中…",
     "connecting": "连接中…",
     "cannotConnectToServer": "无法连接到服务器"
@@ -301,7 +302,12 @@
       "values": "值：",
       "number": "数字：",
       "text": "文本：",
-      "step": "步长："
+      "step": "步长：",
+      "noData": "无数据",
+      "clickImageAsContext": "点击图像将其显示为上下文图像",
+      "lengthAlongX": "沿 X 轴的长度",
+      "widthAlongY": "沿 Y 轴的宽度",
+      "heightAlongZ": "沿 Z 轴的高度"
     },
     "actions": {
       "appliedToCurrentObject": "所选操作将应用于当前对象",
@@ -326,6 +332,22 @@
       "removeObject": "移除对象",
       "areYouSure": "确定要移除吗？",
       "trackWarning": "您要移除的对象是轨迹。继续将移除多个帧上的已绘制对象。若只想在此帧隐藏，请改用 outside 功能。"
+    },
+    "menu": {
+      "menu": "菜单",
+      "uploadAnnotations": "上传标注",
+      "exportJobDataset": "导出作业数据集",
+      "removeAnnotations": "移除标注",
+      "runActions": "运行操作",
+      "openTask": "打开任务",
+      "changeJobState": "更改作业状态",
+      "finishJob": "完成作业",
+      "jobTaggedCompleted": "您已将作业标记为已完成",
+      "jobStateUpdated": "作业状态已更新",
+      "confirmUpdateJobState": "是否要更新当前作业状态？",
+      "jobStateWillSwitch": "作业状态将切换为 \"{{state}}\"",
+      "confirmFinishJob": "是否要完成作业？",
+      "finishJobContent": "将保存标注并将作业状态设为 \"已完成\""
     },
     "appearance": {
       "appearance": "外观",

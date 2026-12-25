@@ -11,6 +11,7 @@
     "search": "Search ...",
     "reset": "Reset",
     "close": "Close",
+    "continue": "Continue",
     "loading": "Loading...",
     "connecting": "Connecting...",
     "cannotConnectToServer": "Cannot connect to the server"
@@ -301,7 +302,12 @@
       "values": "Values: ",
       "number": "Number: ",
       "text": "Text: ",
-      "step": "Step:"
+      "step": "Step:",
+      "noData": "No data",
+      "clickImageAsContext": "Click the image to display it as a context image",
+      "lengthAlongX": "Length along X axis",
+      "widthAlongY": "Width along Y axis",
+      "heightAlongZ": "Height along Z axis"
     },
     "actions": {
       "appliedToCurrentObject": "Selected action will be applied to the current object",
@@ -326,6 +332,22 @@
       "removeObject": "Remove object",
       "areYouSure": "Are you sure you want to remove it?",
       "trackWarning": "The object you are trying to remove is a track. If you continue, it removes many drawn objects on different frames. If you want to hide it only on this frame, use the outside feature instead."
+    },
+    "menu": {
+      "menu": "Menu",
+      "uploadAnnotations": "Upload annotations",
+      "exportJobDataset": "Export job dataset",
+      "removeAnnotations": "Remove annotations",
+      "runActions": "Run actions",
+      "openTask": "Open the task",
+      "changeJobState": "Change job state",
+      "finishJob": "Finish the job",
+      "jobTaggedCompleted": "You tagged the job as completed",
+      "jobStateUpdated": "Job state updated",
+      "confirmUpdateJobState": "Would you like to update current job state?",
+      "jobStateWillSwitch": "Job state will be switched to \"{{state}}\"",
+      "confirmFinishJob": "Would you like to finish the job?",
+      "finishJobContent": "It will save annotations and set the job state to \"completed\""
     },
     "appearance": {
       "appearance": "Appearance",

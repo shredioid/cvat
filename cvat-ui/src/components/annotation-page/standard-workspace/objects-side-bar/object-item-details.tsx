@@ -55,19 +55,19 @@ const sizeFields: {
         key: 'length',
         type: SizeType.LENGTH,
         label: 'L',
-        tooltip: 'Length along X axis',
+        tooltip: 'annotation.workspace.lengthAlongX',
     },
     {
         key: 'width',
         type: SizeType.WIDTH,
         label: 'W',
-        tooltip: 'Width along Y axis',
+        tooltip: 'annotation.workspace.widthAlongY',
     },
     {
         key: 'height',
         type: SizeType.HEIGHT,
         label: 'H',
-        tooltip: 'Height along Z axis',
+        tooltip: 'annotation.workspace.heightAlongZ',
     },
 ];
 
@@ -177,7 +177,7 @@ function ItemAttributesComponent(props: Props): JSX.Element | null {
                             <Row key='size' justify='space-around' className='cvat-objects-sidebar-size-params'>
                                 {sizeFields.map((field) => (
                                     <Col key={field.key}>
-                                        <CVATTooltip title={field.tooltip}>
+                                        <CVATTooltip title={t(field.tooltip)}>
                                             <Text type='secondary'>
                                                 {`${field.label}:`}
                                             </Text>
