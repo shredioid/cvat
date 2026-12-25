@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT
 
 import React, { ReactPortal } from 'react';
+import { withTranslation, WithTranslation } from 'react-i18next';
 import ReactDOM from 'react-dom';
 import { connect } from 'react-redux';
 import Icon, {
@@ -258,7 +259,7 @@ function registerPlugin(): (callback: null | (() => void)) => void {
 
 const onRemoveAnnotations = registerPlugin();
 
-export class ToolsControlComponent extends React.PureComponent<Props, State> {
+export class ToolsControlComponent extends React.PureComponent<Props & WithTranslation, State> {
     public static contextType = TrackerControlsUpdateContext;
     private mounted = false;
     private savingTrackingClientIDs = new Set<number>();
@@ -288,7 +289,7 @@ export class ToolsControlComponent extends React.PureComponent<Props, State> {
         noShapesMessage: (() => void) | null;
     };
 
-    public constructor(props: Props) {
+    public constructor(props: Props & WithTranslation) {
         super(props);
 
         const supportedTrackers = this.getSupportedTrackers();
@@ -1209,7 +1210,7 @@ export class ToolsControlComponent extends React.PureComponent<Props, State> {
             <>
                 <Row justify='start'>
                     <Col>
-                        <Text className='cvat-text-color'>Label</Text>
+                        <Text className='cvat-text-color'>{this.props.t('annotation.controls.label')}</Text>
                     </Col>
                 </Row>
                 <Row justify='center'>
@@ -1238,7 +1239,7 @@ export class ToolsControlComponent extends React.PureComponent<Props, State> {
             <>
                 <Row justify='start'>
                     <Col>
-                        <Text className='cvat-text-color'>Model</Text>
+                        <Text className='cvat-text-color'>{this.props.t('annotation.controls.model')}</Text>
                     </Col>
                 </Row>
                 <Row align='middle' justify='center'>
@@ -1246,7 +1247,7 @@ export class ToolsControlComponent extends React.PureComponent<Props, State> {
                         <Select
                             style={{ width: '100%' }}
                             defaultValue={supportedTrackers[0]?.name}
-                            placeholder='Select a model'
+                            placeholder={this.props.t('annotation.controls.selectModel')}
                             onChange={this.setActiveTracker}
                             dropdownRender={(menu) => (
                                 <ModelSelectorDropdownContent>{menu}</ModelSelectorDropdownContent>
@@ -1320,7 +1321,7 @@ export class ToolsControlComponent extends React.PureComponent<Props, State> {
             <>
                 <Row justify='start'>
                     <Col>
-                        <Text className='cvat-text-color'>Model</Text>
+                        <Text className='cvat-text-color'>{this.props.t('annotation.controls.model')}</Text>
                     </Col>
                 </Row>
                 <Row align='middle' justify='space-between'>
@@ -1328,7 +1329,7 @@ export class ToolsControlComponent extends React.PureComponent<Props, State> {
                         <Select
                             style={{ width: '100%' }}
                             defaultValue={interactors.length ? `${interactors[0].id}` : undefined}
-                            placeholder='Select a model'
+                            placeholder={this.props.t('annotation.controls.selectModel')}
                             onChange={this.setActiveInteractor}
                             dropdownRender={(menu) => (
                                 <ModelSelectorDropdownContent>{menu}</ModelSelectorDropdownContent>
@@ -1372,7 +1373,7 @@ export class ToolsControlComponent extends React.PureComponent<Props, State> {
                                 this.setState({ convertMasksToPolygons: checked });
                             }}
                         />
-                        <Text>Convert masks to polygons</Text>
+                        <Text>{this.props.t('annotation.controls.convertMasksToPolygons')}</Text>
                     </div>
                     {renderStartWithBox && (
                         <div>
@@ -1383,7 +1384,7 @@ export class ToolsControlComponent extends React.PureComponent<Props, State> {
                                     this.setState({ startInteractingWithBox: value });
                                 }}
                             />
-                            <Text>Start with a bounding box</Text>
+                            <Text>{this.props.t('annotation.controls.startWithBoundingBox')}</Text>
                         </div>
                     )}
                 </div>
@@ -1615,7 +1616,7 @@ export class ToolsControlComponent extends React.PureComponent<Props, State> {
 
         const detectionContent: JSX.Element | null = showDetectionContent ? (
             <Modal
-                title='Making a server request'
+                title={this.props.t('annotation.controls.makingServerRequest')}
                 zIndex={Number.MAX_SAFE_INTEGER}
                 open
                 destroyOnClose
@@ -1647,4 +1648,4 @@ export class ToolsControlComponent extends React.PureComponent<Props, State> {
     }
 }
 
-export default connect(mapStateToProps, mapDispatchToProps)(ToolsControlComponent);
+export default withTranslation()(connect(mapStateToProps, mapDispatchToProps)(ToolsControlComponent));

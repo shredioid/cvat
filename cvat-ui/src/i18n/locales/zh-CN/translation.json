@@ -148,7 +148,12 @@
       "opencvTools": "OpenCV 工具",
       "intelligentScissors": "智能剪刀",
       "histogramEqualization": "直方图均衡化",
-      "tracker": "跟踪器"
+      "tracker": "跟踪器",
+      "model": "模型",
+      "selectModel": "选择模型",
+      "convertMasksToPolygons": "将掩膜转换为多边形",
+      "startWithBoundingBox": "以边界框开始",
+      "makingServerRequest": "正在向服务器发送请求"
     },
     "contextMenu": {
       "openIssue": "打开问题…",

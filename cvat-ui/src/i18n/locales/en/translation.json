@@ -148,7 +148,12 @@
       "opencvTools": "OpenCV tools",
       "intelligentScissors": "Intelligent scissors",
       "histogramEqualization": "Histogram equalization",
-      "tracker": "Tracker"
+      "tracker": "Tracker",
+      "model": "Model",
+      "selectModel": "Select a model",
+      "convertMasksToPolygons": "Convert masks to polygons",
+      "startWithBoundingBox": "Start with a bounding box",
+      "makingServerRequest": "Making a server request"
     },
     "contextMenu": {
       "openIssue": "Open an issue ...",
