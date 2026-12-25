@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT
 
 import React, { Dispatch } from 'react';
+import { useTranslation } from 'react-i18next';
 import { AnyAction } from 'redux';
 import { connect } from 'react-redux';
 import Text from 'antd/lib/typography/Text';
@@ -161,6 +162,7 @@ function AppearanceBlock(props: Props): JSX.Element {
         jobInstance,
         keyMap,
     } = props;
+    const { t } = useTranslation();
 
     const is2D = jobInstance.dimension === DimensionType.DIMENSION_2D;
     const is3D = jobInstance.dimension === DimensionType.DIMENSION_3D;
@@ -191,14 +193,14 @@ function AppearanceBlock(props: Props): JSX.Element {
             items={[{
                 label: (
                     <Text strong className='cvat-objects-appearance-collapse-header'>
-                        Appearance
+                        {t('annotation.appearance.appearance')}
                     </Text>
                 ),
                 key: 'appearance',
                 children: (
                     <div className='cvat-objects-appearance-content cvat-appearance-block'>
                         <GlobalHotKeys keyMap={subKeyMap(componentShortcuts, keyMap)} handlers={handlers} />
-                        <Text type='secondary'>Color by</Text>
+                        <Text type='secondary'>{t('annotation.appearance.colorBy')}</Text>
                         <Radio.Group
                             className='cvat-appearance-color-by-radio-group'
                             value={colorBy}
@@ -208,7 +210,7 @@ function AppearanceBlock(props: Props): JSX.Element {
                                 <Radio.Button value={val} key={val}>{val}</Radio.Button>
                             ))}
                         </Radio.Group>
-                        <Text type='secondary'>Opacity</Text>
+                        <Text type='secondary'>{t('annotation.appearance.opacity')}</Text>
                         <Slider
                             className='cvat-appearance-opacity-slider'
                             onChange={changeShapesOpacity}
@@ -216,7 +218,7 @@ function AppearanceBlock(props: Props): JSX.Element {
                             min={0}
                             max={100}
                         />
-                        <Text type='secondary'>Selected opacity</Text>
+                        <Text type='secondary'>{t('annotation.appearance.selectedOpacity')}</Text>
                         <Slider
                             className='cvat-appearance-selected-opacity-slider'
                             onChange={changeSelectedShapesOpacity}
@@ -231,7 +233,7 @@ function AppearanceBlock(props: Props): JSX.Element {
                             }}
                             checked={outlined}
                         >
-                            Outlined borders
+                            {t('annotation.appearance.outlinedBorders')}
                             <ColorPicker
                                 onChange={(color) => changeShapesOutlinedBorders(outlined, color)}
                                 value={outlineColor}
@@ -255,7 +257,7 @@ function AppearanceBlock(props: Props): JSX.Element {
                                         });
                                     }}
                                 >
-                                    Cuboid orientation
+                                    {t('annotation.appearance.cuboidOrientation')}
                                 </Checkbox>
                             </div>
                         )}
@@ -267,7 +269,7 @@ function AppearanceBlock(props: Props): JSX.Element {
                                 }}
                                 checked={showBitmap}
                             >
-                                Show bitmap
+                                {t('annotation.appearance.showBitmap')}
                             </Checkbox>
                         )}
                         {is2D && (
@@ -276,7 +278,7 @@ function AppearanceBlock(props: Props): JSX.Element {
                                 onChange={changeShowProjections}
                                 checked={showProjections}
                             >
-                                Show projections
+                                {t('annotation.appearance.showProjections')}
                             </Checkbox>
                         )}
                     </div>

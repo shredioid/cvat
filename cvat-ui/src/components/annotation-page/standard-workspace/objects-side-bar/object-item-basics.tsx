@@ -6,6 +6,7 @@
 import React, {
     useCallback, useEffect, useRef, useState,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector } from 'react-redux';
 import { Row, Col } from 'antd/lib/grid';
 import { CloseOutlined, MoreOutlined } from '@ant-design/icons';
@@ -36,6 +37,7 @@ export function LayerPicker(props: LayerPickerProps): JSX.Element {
     const {
         children, value, visible, onChange, onVisibleChange,
     } = props;
+    const { t } = useTranslation();
     const inputRef = useRef<HTMLInputElement>(null);
 
     const submitLayer = useCallback((): void => {
@@ -71,17 +73,17 @@ export function LayerPicker(props: LayerPickerProps): JSX.Element {
                         type='primary'
                         onClick={submitLayer}
                     >
-                        OK
+                        {t('common.ok')}
                     </Button>
                 </div>
             )}
             title={(
                 <Row justify='space-between' align='middle'>
                     <Col span={14}>
-                        <Text strong>Move to layer</Text>
+                        <Text strong>{t('annotation.objectsSideBar.moveToLayer')}</Text>
                     </Col>
                     <Col span={4}>
-                        <CVATTooltip title='Close'>
+                        <CVATTooltip title={t('annotation.objectsSideBar.close')}>
                             <Button
                                 className='cvat-object-item-menu-to-layer-close-button'
                                 type='link'
@@ -193,6 +195,7 @@ function ItemTopComponent(props: Props): JSX.Element {
         simplify,
         jobInstance,
     } = props;
+    const { t } = useTranslation();
 
     const canRemove = useSelector((state: CombinedState) => canRemoveAnnotations(state.annotation));
     const [colorPickerVisible, setColorPickerVisible] = useState(false);
@@ -316,7 +319,7 @@ function ItemTopComponent(props: Props): JSX.Element {
                     labels={labels}
                     value={labelID}
                     onChange={changeLabel}
-                    tooltip='Change current label'
+                    tooltip={t('annotation.objectsSideBar.changeCurrentLabel')}
                     className='cvat-objects-sidebar-state-item-label-selector'
                     popupClassName='cvat-objects-sidebar-state-item-label-dropdown'
                     popupMatchSelectWidth={false}

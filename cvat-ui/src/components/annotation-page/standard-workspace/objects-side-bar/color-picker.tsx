@@ -3,6 +3,7 @@
 //
 // SPDX-License-Identifier: MIT
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Row, Col } from 'antd/lib/grid';
 
 import { CloseOutlined } from '@ant-design/icons';
@@ -43,6 +44,7 @@ function ColorPicker(props: Props, ref: React.Ref<any>): JSX.Element {
     const {
         children, value, visible, resetVisible, onChange, onVisibleChange, getPopupContainer, placement,
     } = props;
+    const { t } = useTranslation();
 
     const [colorState, setColorState] = useState(value);
     const [pickerVisible, setPickerVisible] = useState(false);
@@ -82,7 +84,7 @@ function ColorPicker(props: Props, ref: React.Ref<any>): JSX.Element {
                                         changeVisible(false);
                                     }}
                                 >
-                                    Reset
+                                    {t('common.reset')}
                                 </Button>
                             )}
                         </Col>
@@ -93,7 +95,7 @@ function ColorPicker(props: Props, ref: React.Ref<any>): JSX.Element {
                                     changeVisible(false);
                                 }}
                             >
-                                Cancel
+                                {t('common.cancel')}
                             </Button>
                         </Col>
                         <Col span={6}>
@@ -105,7 +107,7 @@ function ColorPicker(props: Props, ref: React.Ref<any>): JSX.Element {
                                     changeVisible(false);
                                 }}
                             >
-                                Ok
+                                {t('common.ok')}
                             </Button>
                         </Col>
                     </Row>
@@ -114,10 +116,10 @@ function ColorPicker(props: Props, ref: React.Ref<any>): JSX.Element {
             title={(
                 <Row justify='space-between' align='middle'>
                     <Col span={12}>
-                        <Text strong>Select color</Text>
+                        <Text strong>{t('annotation.appearance.selectColor')}</Text>
                     </Col>
                     <Col span={4}>
-                        <CVATTooltip title='Close'>
+                        <CVATTooltip title={t('annotation.objectsSideBar.close')}>
                             <Button
                                 className='cvat-color-picker-close-button'
                                 type='link'

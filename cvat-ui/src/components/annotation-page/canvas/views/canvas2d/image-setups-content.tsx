@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { Row, Col } from 'antd/lib/grid';
 import Checkbox, { CheckboxChangeEvent } from 'antd/lib/checkbox';
@@ -32,6 +33,7 @@ const maxGridSize = 1000;
 
 export default function ImageSetupsContent(): JSX.Element {
     const dispatch = useDispatch();
+    const { t } = useTranslation();
     const {
         brightnessLevel,
         contrastLevel,
@@ -44,18 +46,18 @@ export default function ImageSetupsContent(): JSX.Element {
 
     return (
         <div className='cvat-canvas-image-setups-content'>
-            <Text>Image grid</Text>
+            <Text>{t('annotation.appearance.imageGrid')}</Text>
             <hr />
             <Row justify='space-between' align='middle' gutter={8}>
                 <Col span={1} />
                 <Col span={6}>
-                    <Text className='cvat-text-color'> Size </Text>
+                    <Text className='cvat-text-color'>{t('annotation.appearance.size')}</Text>
                 </Col>
                 <Col span={8}>
-                    <Text className='cvat-text-color'> Color </Text>
+                    <Text className='cvat-text-color'>{t('annotation.appearance.color')}</Text>
                 </Col>
                 <Col span={8}>
-                    <Text className='cvat-text-color'> Opacity </Text>
+                    <Text className='cvat-text-color'>{t('annotation.appearance.opacity')}</Text>
                 </Col>
             </Row>
             <Row justify='space-between' align='middle' gutter={8}>
@@ -93,19 +95,19 @@ export default function ImageSetupsContent(): JSX.Element {
                         }}
                     >
                         <Select.Option key='white' value={GridColor.White}>
-                            White
+                            {t('annotation.appearance.white')}
                         </Select.Option>
                         <Select.Option key='black' value={GridColor.Black}>
-                            Black
+                            {t('annotation.appearance.black')}
                         </Select.Option>
                         <Select.Option key='red' value={GridColor.Red}>
-                            Red
+                            {t('annotation.appearance.red')}
                         </Select.Option>
                         <Select.Option key='green' value={GridColor.Green}>
-                            Green
+                            {t('annotation.appearance.green')}
                         </Select.Option>
                         <Select.Option key='blue' value={GridColor.Blue}>
-                            Blue
+                            {t('annotation.appearance.blue')}
                         </Select.Option>
                     </Select>
                 </Col>
@@ -122,13 +124,13 @@ export default function ImageSetupsContent(): JSX.Element {
                     />
                 </Col>
             </Row>
-            <Text>Color settings</Text>
+            <Text>{t('annotation.appearance.colorSettings')}</Text>
             <hr />
             <Row justify='space-around'>
                 <Col span={24}>
                     <Row className='cvat-image-setups-brightness'>
                         <Col span={6}>
-                            <Text className='cvat-text-color'> Brightness </Text>
+                            <Text className='cvat-text-color'>{t('annotation.appearance.brightness')}</Text>
                         </Col>
                         <Col span={12}>
                             <Slider
@@ -143,7 +145,7 @@ export default function ImageSetupsContent(): JSX.Element {
                     </Row>
                     <Row className='cvat-image-setups-contrast'>
                         <Col span={6}>
-                            <Text className='cvat-text-color'> Contrast </Text>
+                            <Text className='cvat-text-color'>{t('annotation.appearance.contrast')}</Text>
                         </Col>
                         <Col span={12}>
                             <Slider
@@ -158,7 +160,7 @@ export default function ImageSetupsContent(): JSX.Element {
                     </Row>
                     <Row className='cvat-image-setups-saturation'>
                         <Col span={6}>
-                            <Text className='cvat-text-color'> Saturation </Text>
+                            <Text className='cvat-text-color'>{t('annotation.appearance.saturation')}</Text>
                         </Col>
                         <Col span={12}>
                             <Slider
@@ -186,7 +188,7 @@ export default function ImageSetupsContent(): JSX.Element {
                             dispatch(resetImageFilters());
                         }}
                     >
-                        Reset color settings
+                        {t('annotation.appearance.resetColorSettings')}
                     </Button>
                 </Col>
             </Row>

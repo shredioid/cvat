@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 
 import { useDraggable } from '@dnd-kit/core';
 import {
@@ -34,6 +35,7 @@ function LayerHeader(props: LayerHeaderProps): JSX.Element {
         zOrder, selected, visible, collapsed, multiSelected, selectLayer, toggleLayerCollapsed,
         toggleLayerVisibility, onMouseDown, onKeyDown,
     } = props;
+    const { t } = useTranslation();
 
     const {
         attributes, listeners, setNodeRef, isDragging,
@@ -47,8 +49,12 @@ function LayerHeader(props: LayerHeaderProps): JSX.Element {
         ...(!visible ? ['cvat-objects-sidebar-z-layer-mark-invisible'] : []),
     ].join(' ');
 
-    const visibilityTooltip = `${visible ? 'Hide' : 'Show'} layer. Hold Shift when clicking to apply for lower layers`;
-    const selectLayerTooltip = selected ? 'Current layer' : 'Set as current layer';
+    const visibilityTooltip = visible ?
+        t('annotation.objectsSideBar.hideLayer') :
+        t('annotation.objectsSideBar.showLayer');
+    const selectLayerTooltip = selected ?
+        t('annotation.objectsSideBar.currentLayer') :
+        t('annotation.objectsSideBar.setAsCurrentLayer');
     return (
         <div
             ref={setNodeRef}
@@ -61,7 +67,9 @@ function LayerHeader(props: LayerHeaderProps): JSX.Element {
             onKeyDown={onKeyDown}
         >
             <div>
-                <CVATTooltip title={collapsed ? 'Expand layer' : 'Collapse layer'}>
+                <CVATTooltip title={collapsed ?
+                    t('annotation.objectsSideBar.expandLayer') :
+                    t('annotation.objectsSideBar.collapseLayer')}>
                     <Button
                         className='cvat-objects-sidebar-z-layer-collapse-button'
                         type='text'
@@ -81,7 +89,7 @@ function LayerHeader(props: LayerHeaderProps): JSX.Element {
                         onClick={(): void => selectLayer(zOrder)}
                     />
                 </CVATTooltip>
-                <CVATTooltip title='Drag layer'>
+                <CVATTooltip title={t('annotation.objectsSideBar.dragLayer')}>
                     <Button
                         {...attributes}
                         {...listeners}
