@@ -4,6 +4,7 @@
 
 import React, { CSSProperties } from 'react';
 import { useTranslation } from 'react-i18next';
+import i18n from 'i18n';
 import { Col } from 'antd/lib/grid';
 import Icon from '@ant-design/icons';
 import Popover from 'antd/lib/popover';
@@ -60,56 +61,56 @@ interface Props {
 
 const componentShortcuts = {
     NEXT_FRAME: {
-        name: 'Next frame',
-        description: 'Go to the next frame',
+        name: i18n.t('annotation.shortcuts.nextFrame'),
+        description: i18n.t('annotation.shortcuts.nextFrameDesc'),
         sequences: ['f'],
         scope: ShortcutScope.ANNOTATION_PAGE,
     },
     PREV_FRAME: {
-        name: 'Previous frame',
-        description: 'Go to the previous frame',
+        name: i18n.t('annotation.shortcuts.previousFrame'),
+        description: i18n.t('annotation.shortcuts.previousFrameDesc'),
         sequences: ['d'],
         scope: ShortcutScope.ANNOTATION_PAGE,
     },
     FORWARD_FRAME: {
-        name: 'Forward frame',
-        description: 'Go forward with a step',
+        name: i18n.t('annotation.shortcuts.forwardFrame'),
+        description: i18n.t('annotation.shortcuts.forwardFrameDesc'),
         sequences: ['v'],
         scope: ShortcutScope.ANNOTATION_PAGE,
     },
     BACKWARD_FRAME: {
-        name: 'Backward frame',
-        description: 'Go backward with a step',
+        name: i18n.t('annotation.shortcuts.backwardFrame'),
+        description: i18n.t('annotation.shortcuts.backwardFrameDesc'),
         sequences: ['c'],
         scope: ShortcutScope.ANNOTATION_PAGE,
     },
     SEARCH_FORWARD: {
-        name: 'Search forward',
-        description: 'Search the next frame that satisfies to the filters',
+        name: i18n.t('annotation.shortcuts.searchForward'),
+        description: i18n.t('annotation.shortcuts.searchForwardDesc'),
         sequences: ['right'],
         scope: ShortcutScope.ANNOTATION_PAGE,
     },
     SEARCH_BACKWARD: {
-        name: 'Search backward',
-        description: 'Search the previous frame that satisfies to the filters',
+        name: i18n.t('annotation.shortcuts.searchBackward'),
+        description: i18n.t('annotation.shortcuts.searchBackwardDesc'),
         sequences: ['left'],
         scope: ShortcutScope.ANNOTATION_PAGE,
     },
     CHAPTER_BACKWARD: {
-        name: 'Chapter backward',
-        description: 'Go to the previous chapter',
+        name: i18n.t('annotation.shortcuts.chapterBackward'),
+        description: i18n.t('annotation.shortcuts.chapterBackwardDesc'),
         sequences: ['x'],
         scope: ShortcutScope.ANNOTATION_PAGE,
     },
     CHAPTER_FORWARD: {
-        name: 'Chapter forward',
-        description: 'Go to the next chapter',
+        name: i18n.t('annotation.shortcuts.chapterForward'),
+        description: i18n.t('annotation.shortcuts.chapterForwardDesc'),
         sequences: ['b'],
         scope: ShortcutScope.ANNOTATION_PAGE,
     },
     PLAY_PAUSE: {
-        name: 'Play/pause',
-        description: 'Start/stop automatic changing frames',
+        name: i18n.t('annotation.shortcuts.playPause'),
+        description: i18n.t('annotation.shortcuts.playPauseDesc'),
         sequences: ['space'],
         scope: ShortcutScope.ANNOTATION_PAGE,
     },

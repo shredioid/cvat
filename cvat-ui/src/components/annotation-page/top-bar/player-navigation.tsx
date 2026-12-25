@@ -7,6 +7,7 @@ import React, {
     useState, useEffect, useCallback, CSSProperties,
 } from 'react';
 import { useTranslation } from 'react-i18next';
+import i18n from 'i18n';
 
 import { Row, Col } from 'antd/lib/grid';
 import Icon, {
@@ -60,21 +61,21 @@ interface Props {
 
 const componentShortcuts = {
     DELETE_FRAME: {
-        name: 'Delete frame',
-        description: 'Delete frame',
+        name: i18n.t('annotation.shortcuts.deleteFrame'),
+        description: i18n.t('annotation.shortcuts.deleteFrameDesc'),
         sequences: ['alt+del'],
         scope: ShortcutScope.ANNOTATION_PAGE,
     },
     FOCUS_INPUT_FRAME: {
-        name: 'Focus input frame',
-        description: 'Focus on the element to change the current frame',
+        name: i18n.t('annotation.shortcuts.focusInputFrame'),
+        description: i18n.t('annotation.shortcuts.focusInputFrameDesc'),
         sequences: ['`'],
         displayedSequences: ['~'],
         scope: ShortcutScope.ANNOTATION_PAGE,
     },
     SEARCH_FRAME_BY_NAME: {
-        name: 'Search frame by name',
-        description: 'Open search frame by name dialog',
+        name: i18n.t('annotation.shortcuts.searchFrameByName'),
+        description: i18n.t('annotation.shortcuts.searchFrameByNameDesc'),
         sequences: [],
         scope: ShortcutScope.ANNOTATION_PAGE,
     },
