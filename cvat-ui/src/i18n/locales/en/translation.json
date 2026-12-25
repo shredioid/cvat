@@ -1,0 +1,101 @@
+{
+  "language": {
+    "label": "Language"
+  },
+  "common": {
+    "save": "Save",
+    "saving": "Saving...",
+    "cancel": "Cancel",
+    "ok": "OK",
+    "delete": "Delete",
+    "search": "Search ...",
+    "loading": "Loading...",
+    "connecting": "Connecting...",
+    "cannotConnectToServer": "Cannot connect to the server"
+  },
+  "header": {
+    "projects": "Projects",
+    "tasks": "Tasks",
+    "jobs": "Jobs",
+    "cloudStorages": "Cloud Storages",
+    "requests": "Requests",
+    "models": "Models",
+    "analytics": "Analytics",
+    "profile": "Profile",
+    "adminPage": "Admin page",
+    "organization": "Organization",
+    "settings": "Settings",
+    "about": "About",
+    "logout": "Logout",
+    "personalWorkspace": "Personal workspace",
+    "switchOrganization": "Switch organization",
+    "create": "Create",
+    "invitations": "Invitations",
+    "openRepository": "Click to open repository",
+    "openGuide": "Click to open guide",
+    "showShortcuts": "Show shortcuts",
+    "openHideShortcuts": "Open/hide the list of available shortcuts",
+    "showSettings": "Show settings",
+    "openHideSettings": "Open/hide settings dialog",
+    "pressToSwitch": "Press {{shortcut}} to switch",
+    "whatsNew": "What's new?",
+    "mitLicense": "MIT License",
+    "discord": "Find us on Discord",
+    "serverVersion": "Server version:",
+    "uiVersion": "UI version:"
+  },
+  "login": {
+    "signIn": "Sign in",
+    "emailOrUsername": "Email or username",
+    "password": "Password",
+    "next": "Next",
+    "forgotPassword": "Forgot password?",
+    "newUser": "New user?",
+    "createAccount": "Create an account",
+    "pleaseSpecifyPassword": "Please specify a password"
+  },
+  "tasks": {
+    "createNewTask": "Create a new task",
+    "createNewAudioTask": "Create a new audio task",
+    "createMultiTasks": "Create multi tasks",
+    "createFromBackup": "Create from backup"
+  },
+  "projects": {
+    "createNewProject": "Create a new project",
+    "createFromBackup": "Create from backup"
+  },
+  "annotation": {
+    "save": "Save",
+    "saving": "Saving...",
+    "saveTheJob": "Save the job",
+    "saveJobDescription": "Submit unsaved changes of annotations to the server",
+    "saveCurrentChanges": "Save current changes {{shortcut}}",
+    "savingYourAnnotations": "CVAT is saving your annotations, please wait",
+    "undo": "Undo",
+    "redo": "Redo",
+    "done": "Done",
+    "undoAction": "Undo: {{action}} {{shortcut}}",
+    "redoAction": "Redo: {{action}} {{shortcut}}",
+    "pressToFinish": "Press \"{{shortcut}}\" to finish"
+  },
+  "frames": {
+    "deleteFrameConfirm": "Do you want to delete frame #{{frame}}?",
+    "deleteFrameDescription": "The frame will not be visible in navigation and exported datasets, but it still can be restored with all the annotations.",
+    "cannotDeleteInReplica": "Frames cannot be deleted in replica jobs, use the parent annotation job",
+    "deleteFrame": "Delete the frame {{shortcut}}",
+    "restoreFrame": "Restore the frame",
+    "copyFilename": "Copy frame filename",
+    "createURL": "Create frame URL",
+    "pressToFocus": "Press {{shortcut}} to focus here",
+    "searchByName": "Search frame by name {{shortcut}}"
+  },
+  "errors": {
+    "openBrowserConsole": "Open the Browser Console to get details",
+    "serverNotReachable": "The CVAT server is not reachable.",
+    "unsupportedPlatform": "Unsupported platform detected",
+    "unsupportedFeatures": "Unsupported features detected",
+    "browserNotSupported": "The browser you are using is {{name}} {{version}} based on {{engine}}. CVAT was tested in the latest versions of Chrome and Firefox. We recommend to use Chrome (or another Chromium based browser)",
+    "operatingSystem": "The operating system is {{os}}",
+    "updateBrowser": "{{name}} v{{version}} does not support API, which is used by CVAT. It is strongly recommended to update your browser."
+  }
+}

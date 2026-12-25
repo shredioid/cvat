@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT
 
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 
 import Form from 'antd/lib/form';
@@ -42,6 +43,7 @@ function LoginFormComponent(props: Props): JSX.Element {
     const authQuery = useAuthQuery();
     const [form] = Form.useForm();
     const [credential, setCredential] = useState('');
+    const { t } = useTranslation();
     const pluginsToRender = usePlugins(
         (state: CombinedState) => state.plugins.components.loginPage.loginForm,
         props,
@@ -56,11 +58,11 @@ function LoginFormComponent(props: Props): JSX.Element {
 
     const forgotPasswordLink = (
         <Col className='cvat-credentials-link'>
-            <Text strong>
-                <Link to={{ pathname: '/auth/password/reset', search: resetSearch }}>
-                    Forgot password?
-                </Link>
-            </Text>
+                <Text strong>
+                    <Link to={{ pathname: '/auth/password/reset', search: resetSearch }}>
+                        {t('login.forgotPassword')}
+                    </Link>
+                </Text>
         </Col>
     );
 
@@ -85,13 +87,13 @@ function LoginFormComponent(props: Props): JSX.Element {
                         <Row>
                             <Col className='cvat-credentials-link'>
                                 <Text strong>
-                                    New user?&nbsp;
+                                    {t('login.newUser')}&nbsp;
                                     <Link to={{
                                         pathname: '/auth/register',
                                         search: authQuery ? new URLSearchParams(authQuery).toString() : '',
                                     }}
                                     >
-                                        Create an account
+                                        {t('login.createAccount')}
                                     </Link>
                                 </Text>
                             </Col>
@@ -103,7 +105,7 @@ function LoginFormComponent(props: Props): JSX.Element {
                 }
             </Row>
             <Col>
-                <Title level={2}> Sign in </Title>
+                <Title level={2}>{t('login.signIn')}</Title>
             </Col>
             <Form
                 className={`cvat-login-form ${credential ? 'cvat-login-form-extended' : ''}`}
@@ -120,7 +122,7 @@ function LoginFormComponent(props: Props): JSX.Element {
                         >
                             <Input
                                 autoComplete='credential'
-                                prefix={<Text>Email or username</Text>}
+                                prefix={<Text>{t('login.emailOrUsername')}</Text>}
                                 className={credential ? 'cvat-input-floating-label-above' : 'cvat-input-floating-label'}
                                 suffix={credential && (
                                     <Icon
@@ -146,14 +148,14 @@ function LoginFormComponent(props: Props): JSX.Element {
                                     rules={[
                                         {
                                             required: true,
-                                            message: 'Please specify a password',
+                                            message: t('login.pleaseSpecifyPassword'),
                                         },
                                     ]}
                                 >
                                     <CVATSigningInput
                                         type={CVATInputType.PASSWORD}
                                         id='password'
-                                        placeholder='Password'
+                                        placeholder={t('login.password')}
                                         autoComplete='password'
                                     />
                                 </Form.Item>
@@ -168,7 +170,7 @@ function LoginFormComponent(props: Props): JSX.Element {
                                         disabled={!credential}
                                         htmlType='submit'
                                     >
-                                        Next
+                                        {t('login.next')}
                                     </Button>
                                 </Form.Item>
                             )

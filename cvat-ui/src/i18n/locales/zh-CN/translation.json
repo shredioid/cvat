@@ -1,0 +1,101 @@
+{
+  "language": {
+    "label": "语言"
+  },
+  "common": {
+    "save": "保存",
+    "saving": "保存中…",
+    "cancel": "取消",
+    "ok": "确定",
+    "delete": "删除",
+    "search": "搜索…",
+    "loading": "加载中…",
+    "connecting": "连接中…",
+    "cannotConnectToServer": "无法连接到服务器"
+  },
+  "header": {
+    "projects": "项目",
+    "tasks": "标注任务",
+    "jobs": "标注作业",
+    "cloudStorages": "云存储",
+    "requests": "请求",
+    "models": "模型",
+    "analytics": "分析",
+    "profile": "个人资料",
+    "adminPage": "管理页面",
+    "organization": "组织",
+    "settings": "设置",
+    "about": "关于",
+    "logout": "退出登录",
+    "personalWorkspace": "个人工作区",
+    "switchOrganization": "切换组织",
+    "create": "创建",
+    "invitations": "邀请",
+    "openRepository": "点击打开代码仓库",
+    "openGuide": "点击打开帮助文档",
+    "showShortcuts": "显示快捷键",
+    "openHideShortcuts": "打开/隐藏可用快捷键列表",
+    "showSettings": "显示设置",
+    "openHideSettings": "打开/隐藏设置对话框",
+    "pressToSwitch": "按 {{shortcut}} 切换",
+    "whatsNew": "新功能",
+    "mitLicense": "MIT 许可证",
+    "discord": "在 Discord 找到我们",
+    "serverVersion": "服务端版本：",
+    "uiVersion": "前端版本："
+  },
+  "login": {
+    "signIn": "登录",
+    "emailOrUsername": "邮箱或用户名",
+    "password": "密码",
+    "next": "下一步",
+    "forgotPassword": "忘记密码？",
+    "newUser": "新用户？",
+    "createAccount": "创建账号",
+    "pleaseSpecifyPassword": "请填写密码"
+  },
+  "tasks": {
+    "createNewTask": "创建新标注任务",
+    "createNewAudioTask": "创建新音频标注任务",
+    "createMultiTasks": "批量创建标注任务",
+    "createFromBackup": "从备份创建"
+  },
+  "projects": {
+    "createNewProject": "创建新项目",
+    "createFromBackup": "从备份创建"
+  },
+  "annotation": {
+    "save": "保存",
+    "saving": "保存中…",
+    "saveTheJob": "保存标注作业",
+    "saveJobDescription": "将未保存的标注更改提交到服务器",
+    "saveCurrentChanges": "保存当前更改 {{shortcut}}",
+    "savingYourAnnotations": "CVAT 正在保存您的标注，请稍候",
+    "undo": "撤销",
+    "redo": "重做",
+    "done": "完成",
+    "undoAction": "撤销：{{action}} {{shortcut}}",
+    "redoAction": "重做：{{action}} {{shortcut}}",
+    "pressToFinish": "按 “{{shortcut}}” 完成"
+  },
+  "frames": {
+    "deleteFrameConfirm": "是否删除第 #{{frame}} 帧？",
+    "deleteFrameDescription": "该帧将不再显示在导航和导出的数据集中，但仍可连同所有标注一起恢复。",
+    "cannotDeleteInReplica": "副本作业中无法删除帧，请使用父标注作业",
+    "deleteFrame": "删除该帧 {{shortcut}}",
+    "restoreFrame": "恢复该帧",
+    "copyFilename": "复制帧文件名",
+    "createURL": "创建帧链接",
+    "pressToFocus": "按 {{shortcut}} 聚焦到这里",
+    "searchByName": "按名称搜索帧 {{shortcut}}"
+  },
+  "errors": {
+    "openBrowserConsole": "打开浏览器控制台查看详情",
+    "serverNotReachable": "无法访问 CVAT 服务器。",
+    "unsupportedPlatform": "检测到不受支持的平台",
+    "unsupportedFeatures": "检测到不受支持的功能",
+    "browserNotSupported": "您使用的浏览器是 {{name}} {{version}}（基于 {{engine}}）。CVAT 已在最新版 Chrome 和 Firefox 上测试，建议使用 Chrome（或其他基于 Chromium 的浏览器）",
+    "operatingSystem": "操作系统为 {{os}}",
+    "updateBrowser": "{{name}} v{{version}} 不支持 CVAT 所使用的 API，强烈建议升级浏览器。"
+  }
+}

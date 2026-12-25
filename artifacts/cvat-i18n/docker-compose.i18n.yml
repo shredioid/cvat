@@ -1,0 +1,16 @@
+# Compose override that only replaces the CVAT frontend image with the
+# localized build. It does NOT touch the backend, database, volumes, or
+# networks. Use it together with the base file:
+#
+#   docker compose -f docker-compose.yml -f artifacts/cvat-i18n/docker-compose.i18n.yml up -d cvat_ui
+#
+# Build the localized frontend image first (see DEPLOY.md):
+#   docker build -f Dockerfile.ui -t local/cvat-ui:2.87.1-zhcn.1 .
+#
+# The tag must match the value below, or set CVAT_UI_I18N_IMAGE when invoking
+# docker compose.
+
+services:
+  cvat_ui:
+    # Keep the original service name and container name; only swap the image.
+    image: ${CVAT_UI_I18N_IMAGE:-local/cvat-ui:2.87.1-zhcn.1}

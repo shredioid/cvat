@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT
 
 import React from 'react';
+import { WithTranslation, withTranslation } from 'react-i18next';
 import { Redirect, Route, Switch } from 'react-router';
 import { RouteComponentProps, withRouter } from 'react-router-dom';
 import { Col, Row } from 'antd/lib/grid';
@@ -91,7 +92,7 @@ import ProfilePageComponent from './profile-page/profile-page';
 import ServerUnavailableComponent from './server-unavailable/server-unavailable';
 import GitHubStarModal from './github-star-prompt/github-star-modal';
 
-interface CVATAppProps {
+interface CVATAppProps extends WithTranslation {
     loadFormats: () => void;
     loadAbout: () => void;
     verifyAuthenticated: () => void;
@@ -155,6 +156,7 @@ class CVATApplication extends React.PureComponent<CVATAppProps & RouteComponentP
     }
 
     public componentDidMount(): void {
+        const { t } = this.props;
         automaticPopupController.register('github-star', 10);
         automaticPopupController.register('whats-new', 100);
         const core = getCore();
@@ -237,7 +239,7 @@ class CVATApplication extends React.PureComponent<CVATAppProps & RouteComponentP
             });
         })
             .catch((error: unknown) => {
-                const healthCheckError = error instanceof Error ? error.message : 'The CVAT server is not reachable.';
+                const healthCheckError = error instanceof Error ? error.message : t('errors.serverNotReachable');
 
                 this.setState({
                     healthIinitialized: true,
@@ -253,22 +255,20 @@ class CVATApplication extends React.PureComponent<CVATAppProps & RouteComponentP
         if (showPlatformNotification()) {
             stopNotifications(false);
             Modal.warning({
-                title: 'Unsupported platform detected',
+                title: t('errors.unsupportedPlatform'),
                 className: 'cvat-modal-unsupported-platform-warning',
                 content: (
                     <>
                         <Row>
                             <Col>
                                 <Text>
-                                    {`The browser you are using is ${name} ${version} based on ${engine}.` +
-                                        ' CVAT was tested in the latest versions of Chrome and Firefox.' +
-                                        ' We recommend to use Chrome (or another Chromium based browser)'}
+                                    {t('errors.browserNotSupported', { name, version, engine })}
                                 </Text>
                             </Col>
                         </Row>
                         <Row>
                             <Col>
-                                <Text type='secondary'>{`The operating system is ${os}`}</Text>
+                                <Text type='secondary'>{t('errors.operatingSystem', { os })}</Text>
                             </Col>
                         </Row>
                     </>
@@ -278,12 +278,11 @@ class CVATApplication extends React.PureComponent<CVATAppProps & RouteComponentP
         } else if (showUnsupportedNotification()) {
             stopNotifications(false);
             Modal.warning({
-                title: 'Unsupported features detected',
+                title: t('errors.unsupportedFeatures'),
                 className: 'cvat-modal-unsupported-features-warning',
                 content: (
                     <Text>
-                        {`${name} v${version} does not support API, which is used by CVAT. `}
-                        It is strongly recommended to update your browser.
+                        {t('errors.updateBrowser', { name, version })}
                     </Text>
                 ),
                 onOk: () => stopNotifications(true),
@@ -446,7 +445,7 @@ class CVATApplication extends React.PureComponent<CVATAppProps & RouteComponentP
     }
 
     private showErrors(): void {
-        const { notifications, resetErrors, history } = this.props;
+        const { notifications, resetErrors, history, t } = this.props;
 
         function showError(title: string, _error: Error, shouldLog?: boolean, className?: string): void {
             const error = _error?.message || _error.toString();
@@ -465,7 +464,7 @@ class CVATApplication extends React.PureComponent<CVATAppProps & RouteComponentP
                 ),
                 duration: null,
                 description: errorLength > appConfig.MAXIMUM_NOTIFICATION_MESSAGE_LENGTH ?
-                    'Open the Browser Console to get details' : <CVATMarkdown history={history}>{error}</CVATMarkdown>,
+                    t('errors.openBrowserConsole') : <CVATMarkdown history={history}>{error}</CVATMarkdown>,
             });
 
             if (shouldLog) {
@@ -529,6 +528,7 @@ class CVATApplication extends React.PureComponent<CVATAppProps & RouteComponentP
             location,
             isPasswordResetEnabled,
             isRegistrationEnabled,
+            t,
         } = this.props;
 
         const { healthIinitialized, backendIsHealthy, healthCheckError } = this.state;
@@ -685,7 +685,7 @@ class CVATApplication extends React.PureComponent<CVATAppProps & RouteComponentP
                 <Space align='center' direction='vertical' className='cvat-spinner cvat-server-unavailable'>
                     <DisconnectOutlined className='cvat-disconnected' />
                     <Text className='cvat-server-unavailable-title' strong>
-                        Cannot connect to the server
+                        {t('common.cannotConnectToServer')}
                     </Text>
                     <ServerUnavailableComponent details={healthCheckError} />
                 </Space>
@@ -693,9 +693,9 @@ class CVATApplication extends React.PureComponent<CVATAppProps & RouteComponentP
         }
 
         return (
-            <Spin size='large' fullscreen className='cvat-spinner' tip='Connecting...' />
+            <Spin size='large' fullscreen className='cvat-spinner' tip={t('common.connecting')} />
         );
     }
 }
 
-export default withRouter(CVATApplication);
+export default withRouter(withTranslation()(CVATApplication));

@@ -11,6 +11,7 @@ import Layout from 'antd/lib/layout';
 import { Col, Row } from 'antd/lib/grid';
 import Title from 'antd/lib/typography/Title';
 import CVATLogo from 'components/common/cvat-logo';
+import LanguageSwitcher from 'components/common/language-switcher';
 import SVGSigningBackground from '../../assets/signing-background.svg';
 
 interface SignInLayoutComponentProps {
@@ -97,9 +98,12 @@ function SignInLayout(props: SignInLayoutComponentProps): JSX.Element {
         <Layout>
             <SVGSigningBackground className='cvat-signing-background' />
             <Header className='cvat-signing-header'>
-                <Row className='cvat-signing-header-logo-wrapper' justify='center' align='middle'>
+                <Row className='cvat-signing-header-logo-wrapper' justify='space-between' align='middle'>
                     <Col {...logoSizes}>
                         <CVATLogo />
+                    </Col>
+                    <Col style={{ paddingRight: 16 }}>
+                        <LanguageSwitcher />
                     </Col>
                 </Row>
             </Header>
