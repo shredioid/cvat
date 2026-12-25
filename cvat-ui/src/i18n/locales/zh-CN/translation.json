@@ -244,6 +244,26 @@
       "applicableOnlyForRange": "仅适用于范围内的标注",
       "deleteOnlyKeyframes": "仅删除轨迹的关键帧"
     },
+    "propagate": {
+      "yes": "是",
+      "confirmPropagation": "确认传播",
+      "specifyDirection": "请指定方向",
+      "howManyCopies": "想创建多少个副本？",
+      "specifyRange": "或指定创建副本的范围",
+      "from": "从",
+      "to": "到"
+    },
+    "statistics": {
+      "shapesTracks": "形状 / 轨迹",
+      "label": "标签",
+      "overview": "概览",
+      "assignee": "负责人",
+      "startFrame": "起始帧",
+      "stopFrame": "结束帧",
+      "frames": "帧",
+      "bugTracker": "缺陷跟踪器",
+      "annotationsStatistics": "标注统计"
+    },
     "appearance": {
       "appearance": "外观",
       "colorBy": "按颜色",

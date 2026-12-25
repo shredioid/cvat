@@ -244,6 +244,26 @@
       "applicableOnlyForRange": "Applicable only for annotations in range",
       "deleteOnlyKeyframes": "Delete only keyframes for tracks"
     },
+    "propagate": {
+      "yes": "Yes",
+      "confirmPropagation": "Confirm propagation",
+      "specifyDirection": "Please, specify a direction",
+      "howManyCopies": "How many copies do you want to create?",
+      "specifyRange": "Or specify a range where copies will be created",
+      "from": "FROM",
+      "to": "TO"
+    },
+    "statistics": {
+      "shapesTracks": "Shapes / Tracks",
+      "label": "Label",
+      "overview": "Overview",
+      "assignee": "Assignee",
+      "startFrame": "Start frame",
+      "stopFrame": "Stop frame",
+      "frames": "Frames",
+      "bugTracker": "Bug tracker",
+      "annotationsStatistics": "Annotations statistics"
+    },
     "appearance": {
       "appearance": "Appearance",
       "colorBy": "Color by",

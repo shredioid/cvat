@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
 import { Row, Col } from 'antd/lib/grid';
 import { QuestionCircleOutlined } from '@ant-design/icons';
@@ -70,6 +71,7 @@ function mapDispatchToProps(dispatch: any): DispatchToProps {
 }
 
 function StatisticsModalComponent(props: StateToProps & DispatchToProps): JSX.Element {
+    const { t } = useTranslation();
     const {
         collecting,
         data,
@@ -135,7 +137,7 @@ function StatisticsModalComponent(props: StateToProps & DispatchToProps): JSX.El
     });
 
     const makeShapesTracksTitle = (title: string): JSX.Element => (
-        <CVATTooltip title='Shapes / Tracks'>
+        <CVATTooltip title={t('annotation.statistics.shapesTracks')}>
             <Text strong>{title}</Text>
             <QuestionCircleOutlined className='cvat-info-circle-icon' />
         </CVATTooltip>
@@ -143,7 +145,7 @@ function StatisticsModalComponent(props: StateToProps & DispatchToProps): JSX.El
 
     const columns = [
         {
-            title: <Text strong> Label </Text>,
+            title: <Text strong> {t('annotation.statistics.label')} </Text>,
             dataIndex: 'label',
             render: (text: string) => {
                 const sep = '{{cvat.skeleton.lbl.sep}}';
@@ -264,31 +266,31 @@ function StatisticsModalComponent(props: StateToProps & DispatchToProps): JSX.El
             <div className='cvat-job-info-modal-window'>
                 <Row justify='start'>
                     <Col>
-                        <Text className='cvat-text'>Overview</Text>
+                        <Text className='cvat-text'>{t('annotation.statistics.overview')}</Text>
                     </Col>
                 </Row>
                 <Row justify='start'>
                     <Col span={4}>
                         <Text strong className='cvat-text'>
-                            Assignee
+                            {t('annotation.statistics.assignee')}
                         </Text>
                         <Text className='cvat-text'>{assignee}</Text>
                     </Col>
                     <Col span={4}>
                         <Text strong className='cvat-text'>
-                            Start frame
+                            {t('annotation.statistics.startFrame')}
                         </Text>
                         <Text className='cvat-text'>{startFrame}</Text>
                     </Col>
                     <Col span={4}>
                         <Text strong className='cvat-text'>
-                            Stop frame
+                            {t('annotation.statistics.stopFrame')}
                         </Text>
                         <Text className='cvat-text'>{stopFrame}</Text>
                     </Col>
                     <Col span={4}>
                         <Text strong className='cvat-text'>
-                            Frames
+                            {t('annotation.statistics.frames')}
                         </Text>
                         <Text className='cvat-text'>{stopFrame - startFrame + 1}</Text>
                     </Col>
@@ -297,7 +299,7 @@ function StatisticsModalComponent(props: StateToProps & DispatchToProps): JSX.El
                     <Row justify='start' className='cvat-job-info-bug-tracker'>
                         <Col>
                             <Text strong className='cvat-text'>
-                                Bug tracker
+                                {t('annotation.statistics.bugTracker')}
                             </Text>
                             <a href={bugTracker}>{bugTracker}</a>
                         </Col>
@@ -305,7 +307,7 @@ function StatisticsModalComponent(props: StateToProps & DispatchToProps): JSX.El
                 )}
                 <Row justify='space-around' className='cvat-job-info-statistics'>
                     <Col span={24}>
-                        <Text className='cvat-text'>Annotations statistics</Text>
+                        <Text className='cvat-text'>{t('annotation.statistics.annotationsStatistics')}</Text>
                         <Table
                             scroll={{ x: 'max-content', y: 400 }}
                             bordered
