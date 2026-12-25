@@ -163,7 +163,13 @@
       "removeAllRays": "移除所有射线",
       "top": "顶部",
       "side": "侧面",
-      "front": "正面"
+      "front": "正面",
+      "noInteractorHelp": "所选交互器没有帮助信息",
+      "preventServerRequests": "您可以按住",
+      "key": "键",
+      "positivePoints": "正点可通过左键点击图像添加。",
+      "negativePoints": "负点可通过右键点击图像添加。",
+      "selectInteractorForHelp": "选择交互器以查看帮助信息"
     },
     "contextMenu": {
       "openIssue": "打开问题…",
@@ -196,6 +202,7 @@
       "moveToLayer": "移动到图层",
       "changeCurrentLabel": "更改当前标签",
       "sortBy": "排序方式",
+      "multipleValues": "多个值",
       "dragLayer": "拖动图层",
       "expandLayer": "展开图层",
       "collapseLayer": "折叠图层",

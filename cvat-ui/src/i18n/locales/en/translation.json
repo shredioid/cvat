@@ -163,7 +163,13 @@
       "removeAllRays": "Remove all rays",
       "top": "Top",
       "side": "Side",
-      "front": "Front"
+      "front": "Front",
+      "noInteractorHelp": "Selected interactor does not have a help message",
+      "preventServerRequests": "You can prevent server requests holding",
+      "key": "key",
+      "positivePoints": "Positive points can be added by left-clicking the image.",
+      "negativePoints": "Negative points can be added by right-clicking the image.",
+      "selectInteractorForHelp": "Select an interactor to see help message"
     },
     "contextMenu": {
       "openIssue": "Open an issue ...",
@@ -196,6 +202,7 @@
       "moveToLayer": "Move to layer",
       "changeCurrentLabel": "Change current label",
       "sortBy": "Sort by",
+      "multipleValues": "Multiple values",
       "dragLayer": "Drag layer",
       "expandLayer": "Expand layer",
       "collapseLayer": "Collapse layer",

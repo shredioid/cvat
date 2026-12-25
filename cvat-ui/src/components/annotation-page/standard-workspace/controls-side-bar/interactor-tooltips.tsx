@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import Image from 'antd/lib/image';
 import Paragraph from 'antd/lib/typography/Paragraph';
 import Text from 'antd/lib/typography/Text';
@@ -18,7 +19,8 @@ function InteractorTooltips(props: Props): JSX.Element {
     const {
         name, gif, message, withNegativePoints,
     } = props;
-    const UNKNOWN_MESSAGE = 'Selected interactor does not have a help message';
+    const { t } = useTranslation();
+    const UNKNOWN_MESSAGE = t('annotation.controls.noInteractorHelp');
     const desc = message || UNKNOWN_MESSAGE;
     return (
         <div className='cvat-interactor-tip-container'>
@@ -26,20 +28,20 @@ function InteractorTooltips(props: Props): JSX.Element {
                 <>
                     <Paragraph>{desc}</Paragraph>
                     <Paragraph>
-                        <Text>You can prevent server requests holding</Text>
+                        <Text>{t('annotation.controls.preventServerRequests')}</Text>
                         <Text strong>{' Ctrl '}</Text>
-                        <Text>key</Text>
+                        <Text>{t('annotation.controls.key')}</Text>
                     </Paragraph>
                     <Paragraph>
-                        <Text>Positive points can be added by left-clicking the image. </Text>
+                        <Text>{t('annotation.controls.positivePoints')} </Text>
                         {withNegativePoints ? (
-                            <Text>Negative points can be added by right-clicking the image. </Text>
+                            <Text>{t('annotation.controls.negativePoints')} </Text>
                         ) : null}
                     </Paragraph>
                     {gif ? <Image className='cvat-interactor-tip-image' alt='Example gif' src={gif} /> : null}
                 </>
             ) : (
-                <Text>Select an interactor to see help message</Text>
+                <Text>{t('annotation.controls.selectInteractorForHelp')}</Text>
             )}
         </div>
     );
