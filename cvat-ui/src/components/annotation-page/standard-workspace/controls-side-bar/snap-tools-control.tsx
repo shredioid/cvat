@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector, useDispatch, shallowEqual } from 'react-redux';
 import { Row, Col } from 'antd/lib/grid';
 import Icon from '@ant-design/icons';
@@ -24,6 +25,7 @@ interface Props {
 
 function SnapToolsControlComponent({ disabled }: Props): JSX.Element {
     const dispatch = useDispatch();
+    const { t } = useTranslation();
     const { automaticBordering, snapToPoint, normalizedKeyMap } = useSelector((state: CombinedState) => ({
         automaticBordering: state.settings.workspace.automaticBordering,
         snapToPoint: state.settings.workspace.snapToPoint,
@@ -43,13 +45,13 @@ function SnapToolsControlComponent({ disabled }: Props): JSX.Element {
             <Row justify='start'>
                 <Col>
                     <Text className='cvat-text-color' strong>
-                        Snap Tools
+                        {t('annotation.controls.snapTools')}
                     </Text>
                 </Col>
             </Row>
             <Row justify='start' className='cvat-snap-tools-row'>
                 <Col>
-                    <CVATTooltip title={`Snap to contour ${normalizedKeyMap.SWITCH_AUTOMATIC_BORDERING}`}>
+                    <CVATTooltip title={t('annotation.controls.snapToContour', { shortcut: normalizedKeyMap.SWITCH_AUTOMATIC_BORDERING })}>
                         <Button
                             className={
                                 automaticBordering ?
@@ -65,7 +67,7 @@ function SnapToolsControlComponent({ disabled }: Props): JSX.Element {
                     </CVATTooltip>
                 </Col>
                 <Col>
-                    <CVATTooltip title={`Snap to point ${normalizedKeyMap.SWITCH_SNAP_TO_POINT}`}>
+                    <CVATTooltip title={t('annotation.controls.snapToPoint', { shortcut: normalizedKeyMap.SWITCH_SNAP_TO_POINT })}>
                         <Button
                             className={
                                 snapToPoint ?
@@ -90,7 +92,7 @@ function SnapToolsControlComponent({ disabled }: Props): JSX.Element {
             overlayClassName='cvat-snap-tools-control-popover'
             content={popoverContent}
         >
-            <CVATTooltip title='Snap tools' placement='right'>
+            <CVATTooltip title={t('annotation.controls.snapTools')} placement='right'>
                 <Icon
                     className={`cvat-snap-tools-control ${isAnySnapEnabled ? 'cvat-snap-tools-active' : ''}`}
                     component={SnapToolsIcon}

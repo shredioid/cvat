@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT
 
 import React, { useEffect, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import { shallowEqual } from 'utils/redux';
 import message from 'antd/lib/message';
@@ -50,6 +51,7 @@ registerComponentShortcuts(componentShortcuts);
 
 function LabelsListComponent(): JSX.Element {
     const dispatch = useDispatch();
+    const { t } = useTranslation();
 
     const {
         labels, keyMap, objectStates, selectedStatesID, frame, workspace, hiddenZLayers,
@@ -136,7 +138,7 @@ function LabelsListComponent(): JSX.Element {
 
                 if (!labelIsApplicable) {
                     message.destroy();
-                    message.warning(`Label "${label.name}" cannot be applied to every selected object`);
+                    message.warning(t('annotation.objectsSideBar.labelCannotBeApplied', { name: label.name }));
                     return;
                 }
 
@@ -178,7 +180,7 @@ function LabelsListComponent(): JSX.Element {
                 }
 
                 message.destroy();
-                message.success(`Default label has been changed to "${label.name}"`);
+                message.success(t('annotation.objectsSideBar.defaultLabelChanged', { name: label.name }));
             }
         }
     };
@@ -227,7 +229,7 @@ function LabelsListComponent(): JSX.Element {
         <div className='cvat-objects-sidebar-labels-list'>
             <GlobalHotKeys keyMap={subKeyMap(componentShortcuts, keyMap)} handlers={handlers} />
             <div className='cvat-objects-sidebar-labels-list-header'>
-                <Text>{`Items: ${labels.length}`}</Text>
+                <Text>{t('annotation.objectsSideBar.items', { count: labels.length })}</Text>
             </div>
             {labelIDs.map(
                 (labelID: number): JSX.Element => (

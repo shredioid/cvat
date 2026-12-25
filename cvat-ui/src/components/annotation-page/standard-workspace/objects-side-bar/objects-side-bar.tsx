@@ -7,6 +7,7 @@ import './styles.scss';
 import React, {
     useCallback, useEffect, useState,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 import { connect } from 'react-redux';
 import { MenuFoldOutlined, MenuUnfoldOutlined } from '@ant-design/icons';
 import Tabs from 'antd/lib/tabs';
@@ -81,6 +82,7 @@ function ObjectsSideBar(props: StateToProps & DispatchToProps & OwnProps): JSX.E
     const {
         sidebarCollapsed, collapseSidebar, openSidebar, objectsList, jobInstance, onFocusIssue,
     } = props;
+    const { t } = useTranslation();
     const [activeTab, setActiveTab] = useState('objects');
     const collapse = useCallback((): void => {
         notifySidebarResize();
@@ -118,7 +120,9 @@ function ObjectsSideBar(props: StateToProps & DispatchToProps & OwnProps): JSX.E
                 className='cvat-objects-sidebar-sider'
                 onClick={collapse}
             >
-                {sidebarCollapsed ? <MenuFoldOutlined title='Show' /> : <MenuUnfoldOutlined title='Hide' />}
+                {sidebarCollapsed ?
+                    <MenuFoldOutlined title={t('annotation.objectsSideBar.show')} /> :
+                    <MenuUnfoldOutlined title={t('annotation.objectsSideBar.hide')} />}
             </span>
 
             <Tabs
@@ -128,16 +132,16 @@ function ObjectsSideBar(props: StateToProps & DispatchToProps & OwnProps): JSX.E
                 className='cvat-objects-sidebar-tabs'
                 items={[{
                     key: 'objects',
-                    label: 'Objects',
+                    label: t('annotation.objectsSideBar.objects'),
                     children: objectsList,
                 }, {
                     key: 'labels',
-                    label: 'Labels',
+                    label: t('annotation.objectsSideBar.labels'),
                     forceRender: true,
                     children: <LabelsList />,
                 }, ...(supportsIssues ? [{
                     key: 'issues',
-                    label: 'Issues',
+                    label: t('annotation.objectsSideBar.issues'),
                     children: <IssuesListComponent onFocusIssue={onFocusIssue} />,
                 }] : [])]}
             />

@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import ReactDOM from 'react-dom';
 import Menu from 'antd/lib/menu';
 // eslint-disable-next-line import/no-extraneous-dependencies
@@ -59,10 +60,12 @@ enum ReviewContextMenuKeys {
 function ReviewContextMenu({
     top, left, latestComments, quickIssuePresets, conflict, copyObject, onClick,
 }: ReviewContextMenuProps): JSX.Element {
+    const { t } = useTranslation();
+
     return (
         <Menu onClick={onClick} selectable={false} className='cvat-canvas-context-menu' style={{ top, left }}>
             <Menu.Item className='cvat-context-menu-item' key={ReviewContextMenuKeys.OPEN_ISSUE}>
-                Open an issue ...
+                {t('annotation.contextMenu.openIssue')}
             </Menu.Item>
             {conflict ? (
                 <Menu.Item
@@ -92,7 +95,7 @@ function ReviewContextMenu({
             )))}
             {latestComments.length ? (
                 <Menu.SubMenu
-                    title='Quick issue ...'
+                    title={t('annotation.contextMenu.quickIssue')}
                     className='cvat-context-menu-item'
                     key={ReviewContextMenuKeys.QUICK_ISSUE_FROM_LATEST}
                     popupClassName={REVIEW_CONTEXT_SUBMENU_CLASS}
@@ -114,7 +117,7 @@ function ReviewContextMenu({
                     className='cvat-context-menu-item cvat-quick-copy-object'
                     key={ReviewContextMenuKeys.COPY_OBJECT}
                 >
-                    Copy annotation
+                    {t('annotation.contextMenu.copyAnnotation')}
                 </Menu.Item>
             ) : null}
         </Menu>

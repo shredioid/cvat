@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { Row, Col } from 'antd/lib/grid';
 import Text from 'antd/lib/typography/Text';
 import Collapse from 'antd/lib/collapse';
@@ -103,6 +104,7 @@ function ItemAttributesComponent(props: Props): JSX.Element | null {
         collapsed, attributes, values, readonly, changeAttribute, collapse, mixedAttributeIDs = new Set(),
         sizeParams, changeSize, source, score, votes, detailsLabel = 'DETAILS',
     } = props;
+    const { t } = useTranslation();
 
     const isConsensus = source === Source.CONSENSUS;
     const withScore = isConsensus && score !== undefined;
@@ -118,7 +120,7 @@ function ItemAttributesComponent(props: Props): JSX.Element | null {
 
     const scoreTag = withScore ? (
         <CVATTooltip
-            title='Consensus score'
+            title={t('annotation.objectsSideBar.consensusScore')}
             align={{
                 ...baseTooltipAlign,
                 targetOffset: ['25%', '40%'],
@@ -131,7 +133,7 @@ function ItemAttributesComponent(props: Props): JSX.Element | null {
     ) : null;
     const votesTag = withVotes ? (
         <CVATTooltip
-            title='Number of votes'
+            title={t('annotation.objectsSideBar.numberOfVotes')}
             align={{
                 ...baseTooltipAlign,
                 targetOffset: ['40%', '40%'],

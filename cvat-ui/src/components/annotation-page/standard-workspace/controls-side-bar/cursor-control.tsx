@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { useDispatch, useSelector } from 'react-redux';
 import Icon from '@ant-design/icons';
 
@@ -40,6 +41,7 @@ function CursorControl(props: Props): JSX.Element {
     const {
         canvasInstance, activeControl, cursorShortkey,
     } = props;
+    const { t } = useTranslation();
 
     const dispatch = useDispatch<ThunkDispatch>();
     const { keyMap } = useSelector((state: CombinedState) => state.shortcuts);
@@ -74,7 +76,7 @@ function CursorControl(props: Props): JSX.Element {
                 keyMap={subKeyMap(componentShortcuts, keyMap)}
                 handlers={handlers}
             />
-            <CVATTooltip title={`Cursor ${cursorShortkey}`} placement='right'>
+            <CVATTooltip title={t('annotation.controls.cursor', { shortcut: cursorShortkey })} placement='right'>
                 <Icon
                     component={CursorIcon}
                     className={

@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import { useSelector, useDispatch } from 'react-redux';
 import { shallowEqual } from 'utils/redux';
 import dayjs from 'dayjs';
@@ -34,6 +35,7 @@ interface Props {
 
 export default function IssuesListComponent({ onFocusIssue }: Props): JSX.Element {
     const dispatch = useDispatch();
+    const { t } = useTranslation();
     const {
         job,
         frame,
@@ -119,22 +121,22 @@ export default function IssuesListComponent({ onFocusIssue }: Props): JSX.Elemen
             <div className='cvat-objects-sidebar-issues-list-header'>
                 <Row justify='space-between' align='middle'>
                     <Col span={24}>
-                        <Text>{`Items: ${frameIssues.length}`}</Text>
+                        <Text>{t('annotation.objectsSideBar.items', { count: frameIssues.length })}</Text>
                     </Col>
                     <Col span={24}>
                         <Row className='cvat-objects-sidebar-issues-toolbar' justify='space-around' align='middle'>
                             <Col>
-                                <CVATTooltip title='Find the previous frame with issues'>
+                                <CVATTooltip title={t('annotation.objectsSideBar.findPreviousFrameWithIssues')}>
                                     <LeftOutlined className='cvat-issues-sidebar-previous-frame' {...dynamicLeftProps} />
                                 </CVATTooltip>
                             </Col>
                             <Col>
-                                <CVATTooltip title='Find the next frame with issues'>
+                                <CVATTooltip title={t('annotation.objectsSideBar.findNextFrameWithIssues')}>
                                     <RightOutlined className='cvat-issues-sidebar-next-frame' {...dynamicRightProps} />
                                 </CVATTooltip>
                             </Col>
                             <Col>
-                                <CVATTooltip title='Show/hide all issues'>
+                                <CVATTooltip title={t('annotation.objectsSideBar.showHideAllIssues')}>
                                     {issuesHidden ? (
                                         <EyeInvisibleFilled
                                             className='cvat-issues-sidebar-hidden-issues'
@@ -149,7 +151,7 @@ export default function IssuesListComponent({ onFocusIssue }: Props): JSX.Elemen
                                 </CVATTooltip>
                             </Col>
                             <Col>
-                                <CVATTooltip title='Show/hide resolved issues'>
+                                <CVATTooltip title={t('annotation.objectsSideBar.showHideResolvedIssues')}>
                                     { issuesResolvedHidden ? (
                                         <CheckCircleFilled
                                             className='cvat-issues-sidebar-hidden-resolved-status'
@@ -171,7 +173,7 @@ export default function IssuesListComponent({ onFocusIssue }: Props): JSX.Elemen
                             {
                                 workspace === Workspace.REVIEW && !is3D ? (
                                     <Col>
-                                        <CVATTooltip title='Show Ground truth annotations and conflicts'>
+                                        <CVATTooltip title={t('annotation.objectsSideBar.showGroundTruth')}>
                                             <Icon
                                                 className={
                                                     `cvat-objects-sidebar-show-ground-truth ${showGroundTruth ? 'cvat-objects-sidebar-show-ground-truth-active' : ''}`

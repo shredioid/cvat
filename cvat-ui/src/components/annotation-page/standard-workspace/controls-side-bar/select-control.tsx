@@ -3,6 +3,7 @@
 // SPDX-License-Identifier: MIT
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import Icon from '@ant-design/icons';
 import { SelectIcon } from 'icons';
 
@@ -21,6 +22,7 @@ function SelectControl(props: Props): JSX.Element {
     const {
         canvasInstance, activeControl, disabled, updateActiveControl,
     } = props;
+    const { t } = useTranslation();
     const selecting = activeControl === ActiveControl.SELECT;
 
     const onClick = (): void => {
@@ -37,7 +39,7 @@ function SelectControl(props: Props): JSX.Element {
     return disabled ? (
         <Icon component={SelectIcon} className='cvat-select-control cvat-disabled-canvas-control' />
     ) : (
-        <CVATTooltip title='Select objects' placement='right'>
+        <CVATTooltip title={t('annotation.controls.selectObjects')} placement='right'>
             <Icon
                 component={SelectIcon}
                 className={selecting ?

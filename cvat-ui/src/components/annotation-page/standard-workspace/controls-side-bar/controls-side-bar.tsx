@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT
 
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import Layout from 'antd/lib/layout';
 import message from 'antd/lib/message';
 
@@ -182,6 +183,8 @@ export default function ControlsSideBarComponent(props: Props): JSX.Element {
         groupSelection,
     } = props;
 
+    const { t } = useTranslation();
+
     const controlsDisabled = !labels.length || frameData.deleted;
     const withUnspecifiedType = labels.some((label: any) => label.type === 'any' && !label.hasParent);
     let rectangleControlVisible = withUnspecifiedType;
@@ -264,9 +267,9 @@ export default function ControlsSideBarComponent(props: Props): JSX.Element {
                 if (selectionGroupDisabledReason) {
                     message.warning(selectionGroupDisabledReason);
                 } else if (selectedObjectsCount < 2) {
-                    message.warning('Select at least two objects to group');
+                    message.warning(t('annotation.controls.selectAtLeastTwoToGroup'));
                 } else if (selectedObjectsInSameGroup) {
-                    message.warning('Selected objects are already in the same group');
+                    message.warning(t('annotation.controls.objectsAlreadyInSameGroup'));
                 } else {
                     groupSelection();
                 }
@@ -324,7 +327,7 @@ export default function ControlsSideBarComponent(props: Props): JSX.Element {
                 } else if (hasGroupedSelectedObjects) {
                     groupSelection(true);
                 } else {
-                    message.warning('No selected objects are grouped');
+                    message.warning(t('annotation.controls.noObjectsGrouped'));
                 }
                 return;
             }
