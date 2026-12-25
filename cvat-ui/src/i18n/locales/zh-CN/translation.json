@@ -387,6 +387,26 @@
       "confirmFinishJob": "是否要完成作业？",
       "finishJobContent": "将保存标注并将作业状态设为 \"已完成\""
     },
+    "shortcuts": {
+      "rotateClockwise": "顺时针旋转",
+      "rotateClockwiseDesc": "将活动矩形或椭圆的朝向顺时针旋转 90°，或旋转图像（若无活动对象）",
+      "rotateAnticlockwise": "逆时针旋转",
+      "rotateAnticlockwiseDesc": "将活动矩形或椭圆的朝向逆时针旋转 90°，或旋转图像（若无活动对象）",
+      "pasteShape": "粘贴形状",
+      "pasteShapeDesc": "从 CVAT 内部剪贴板粘贴形状",
+      "drawMode": "绘制模式",
+      "drawModeDesc": "使用相同参数重复上一次绘制过程",
+      "redrawShape": "重绘形状",
+      "redrawShapeDesc": "移除选中的形状并从头重绘",
+      "groupMode": "分组模式",
+      "groupModeDesc": "激活或停用形状分组模式",
+      "resetGroup": "重置分组",
+      "resetGroupDesc": "重置选中形状的分组（分组模式下）",
+      "mergeMode": "合并模式",
+      "mergeModeDesc": "激活或停用形状合并模式",
+      "splitMode": "拆分模式",
+      "splitModeDesc": "激活或停用形状拆分模式"
+    },
     "appearance": {
       "appearance": "外观",
       "colorBy": "按颜色",

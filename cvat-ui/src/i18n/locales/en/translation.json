@@ -387,6 +387,26 @@
       "confirmFinishJob": "Would you like to finish the job?",
       "finishJobContent": "It will save annotations and set the job state to \"completed\""
     },
+    "shortcuts": {
+      "rotateClockwise": "Rotate clockwise",
+      "rotateClockwiseDesc": "Change active rectangle or ellipse orientation clockwise by 90°, or rotate the image if none is active",
+      "rotateAnticlockwise": "Rotate anticlockwise",
+      "rotateAnticlockwiseDesc": "Change active rectangle or ellipse orientation counterclockwise by 90°, or rotate the image if none is active",
+      "pasteShape": "Paste shape",
+      "pasteShapeDesc": "Paste a shape from internal CVAT clipboard",
+      "drawMode": "Draw mode",
+      "drawModeDesc": "Repeat the latest procedure of drawing with the same parameters",
+      "redrawShape": "Redraw shape",
+      "redrawShapeDesc": "Remove selected shape and redraw it from scratch",
+      "groupMode": "Group mode",
+      "groupModeDesc": "Activate or deactivate mode to grouping shapes",
+      "resetGroup": "Reset group",
+      "resetGroupDesc": "Reset group for selected shapes (in group mode)",
+      "mergeMode": "Merge mode",
+      "mergeModeDesc": "Activate or deactivate mode to merging shapes",
+      "splitMode": "Split mode",
+      "splitModeDesc": "Activate or deactivate mode to splitting shapes"
+    },
     "appearance": {
       "appearance": "Appearance",
       "colorBy": "Color by",
