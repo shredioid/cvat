@@ -505,7 +505,15 @@
       "cameraZoomIn": "相机放大",
       "cameraZoomInDesc": "执行放大",
       "cameraZoomOut": "相机缩小",
-      "cameraZoomOutDesc": "执行缩小"
+      "cameraZoomOutDesc": "执行缩小",
+      "cameraCalibrationUnavailable": "相机标定不可用",
+      "cameraRayCannotBeCalculated": "无法为此相关图像计算 3D 相机射线",
+      "clickToClearRay": "点击清除射线",
+      "shiftClickToClearAllRays": "Shift+点击清除此图像上的所有射线",
+      "opencvProcessingError": "OpenCV.js 处理出错",
+      "drawing": "绘制",
+      "image": "图像",
+      "tracking": "跟踪"
     },
     "appearance": {
       "appearance": "外观",

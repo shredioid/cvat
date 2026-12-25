@@ -505,7 +505,15 @@
       "cameraZoomIn": "Camera Zoom In",
       "cameraZoomInDesc": "Performs zoom in",
       "cameraZoomOut": "Camera Zoom Out",
-      "cameraZoomOutDesc": "Performs zoom out"
+      "cameraZoomOutDesc": "Performs zoom out",
+      "cameraCalibrationUnavailable": "Camera calibration is unavailable",
+      "cameraRayCannotBeCalculated": "A 3D camera ray cannot be calculated for this related image.",
+      "clickToClearRay": "Click to clear the ray.",
+      "shiftClickToClearAllRays": "Shift+click to clear all rays on this image.",
+      "opencvProcessingError": "OpenCV.js processing error occurred",
+      "drawing": "Drawing",
+      "image": "Image",
+      "tracking": "Tracking"
     },
     "appearance": {
       "appearance": "Appearance",

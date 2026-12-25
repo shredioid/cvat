@@ -3,6 +3,8 @@
 // SPDX-License-Identifier: MIT
 
 import React, { useCallback, useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
+import i18n from 'i18n';
 import { useDispatch, useSelector } from 'react-redux';
 import notification from 'antd/lib/notification';
 
@@ -31,13 +33,14 @@ interface CameraRayInteraction {
 
 const cameraRayMarkerTooltip = (
     <>
-        <div>Click to clear the ray.</div>
-        <div>Shift+click to clear all rays on this image.</div>
+        <div>{i18n.t('annotation.controls.clickToClearRay')}</div>
+        <div>{i18n.t('annotation.controls.shiftClickToClearAllRays')}</div>
     </>
 );
 
 export default function useCameraRay({ contextImageName }: Params): CameraRayInteraction {
     const dispatch = useDispatch<ThunkDispatch>();
+    const { t } = useTranslation();
     const { cameraRays, isPickingCameraRay } = useSelector((state: CombinedState) => ({
         cameraRays: state.annotation.canvas.cameraRays[state.annotation.player.frame.number] || [],
         isPickingCameraRay: state.annotation.canvas.activeControl === ActiveControl.PICK_CAMERA_RAY,
@@ -77,8 +80,8 @@ export default function useCameraRay({ contextImageName }: Params): CameraRayInt
 
         if (!dispatch(addCameraRayFromContextImagePoint(contextImageName, point))) {
             notification.warning({
-                message: 'Camera calibration is unavailable',
-                description: 'A 3D camera ray cannot be calculated for this related image.',
+                message: t('annotation.controls.cameraCalibrationUnavailable'),
+                description: t('annotation.controls.cameraRayCannotBeCalculated'),
             });
         }
     }, [contextImageName, dispatch, isPickingCameraRay]);
