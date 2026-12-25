@@ -126,7 +126,10 @@
     "contextMenu": {
       "openIssue": "打开问题…",
       "quickIssue": "快速问题…",
-      "copyAnnotation": "复制标注"
+      "copyAnnotation": "复制标注",
+      "deletePoint": "删除点 [Alt + 双击]",
+      "deletePointButton": "删除点",
+      "setStartPoint": "设置起点"
     },
     "objectsSideBar": {
       "objects": "对象",
@@ -157,7 +160,38 @@
       "hideLayer": "隐藏图层。按住 Shift 点击可应用到下层",
       "showLayer": "显示图层。按住 Shift 点击可应用到下层",
       "currentLayer": "当前图层",
-      "setAsCurrentLayer": "设为当前图层"
+      "setAsCurrentLayer": "设为当前图层",
+      "layerStack": "图层堆栈",
+      "compactLayers": "紧凑图层",
+      "expandAllLayers": "展开所有图层",
+      "collapseAllLayers": "折叠所有图层"
+    },
+    "objectItemMenu": {
+      "createObjectURL": "创建对象链接",
+      "makeCopy": "复制一份",
+      "edit": "编辑",
+      "shiftDoubleClick": "Shift + 双击",
+      "slice": "切割",
+      "cutShapeIntoTwo": "将形状切割成两部分 {{shortcut}}",
+      "simplify": "简化",
+      "reducePolygonPoints": "减少多边形点数",
+      "propagate": "传播",
+      "switchOrientation": "切换朝向",
+      "orientation": "朝向",
+      "resetPerspective": "重置透视",
+      "toBackground": "移至底层",
+      "toForeground": "移至顶层",
+      "toOneLayerBackward": "后移一层",
+      "toOneLayerForward": "前移一层",
+      "moveToLayer": "移动到图层…",
+      "changeColor": "更改{{colorBy}}颜色",
+      "remove": "删除",
+      "runAnnotationAction": "运行标注动作"
+    },
+    "review": {
+      "describeIssue": "请描述问题",
+      "fillOutField": "请填写该字段",
+      "submit": "提交"
     },
     "appearance": {
       "appearance": "外观",

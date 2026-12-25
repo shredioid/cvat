@@ -6,6 +6,7 @@
 import React, {
     useCallback, useEffect, useMemo, useState,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 
 import {
     DndContext, DragEndEvent, DragOverlay, DragStartEvent, PointerSensor,
@@ -110,6 +111,7 @@ interface Props {
 }
 
 function ObjectListComponent(props: Props): JSX.Element {
+    const { t } = useTranslation();
     const {
         workspace,
         statesHidden,
@@ -641,8 +643,8 @@ function ObjectListComponent(props: Props): JSX.Element {
                 {layerOrdering ? (
                     <div className='cvat-objects-sidebar-z-layers-panel'>
                         <div className='cvat-objects-sidebar-z-layers-title'>
-                            <Text strong>Layer stack</Text>
-                            <CVATTooltip title='Compact layers'>
+                            <Text strong>{t('annotation.objectsSideBar.layerStack')}</Text>
+                            <CVATTooltip title={t('annotation.objectsSideBar.compactLayers')}>
                                 <Button
                                     className='cvat-objects-sidebar-z-layers-compact-button'
                                     type='text'
@@ -651,7 +653,9 @@ function ObjectListComponent(props: Props): JSX.Element {
                                     onClick={compactLayerStack}
                                 />
                             </CVATTooltip>
-                            <CVATTooltip title={allLayersCollapsed ? 'Expand all layers' : 'Collapse all layers'}>
+                            <CVATTooltip title={allLayersCollapsed ?
+                                t('annotation.objectsSideBar.expandAllLayers') :
+                                t('annotation.objectsSideBar.collapseAllLayers')}>
                                 <Button
                                     className='cvat-objects-sidebar-z-layers-collapse-all-button'
                                     type='text'

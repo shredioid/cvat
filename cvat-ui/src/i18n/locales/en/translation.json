@@ -126,7 +126,10 @@
     "contextMenu": {
       "openIssue": "Open an issue ...",
       "quickIssue": "Quick issue ...",
-      "copyAnnotation": "Copy annotation"
+      "copyAnnotation": "Copy annotation",
+      "deletePoint": "Delete point [Alt + dblclick]",
+      "deletePointButton": "Delete point",
+      "setStartPoint": "Set start point"
     },
     "objectsSideBar": {
       "objects": "Objects",
@@ -157,7 +160,38 @@
       "hideLayer": "Hide layer. Hold Shift when clicking to apply for lower layers",
       "showLayer": "Show layer. Hold Shift when clicking to apply for lower layers",
       "currentLayer": "Current layer",
-      "setAsCurrentLayer": "Set as current layer"
+      "setAsCurrentLayer": "Set as current layer",
+      "layerStack": "Layer stack",
+      "compactLayers": "Compact layers",
+      "expandAllLayers": "Expand all layers",
+      "collapseAllLayers": "Collapse all layers"
+    },
+    "objectItemMenu": {
+      "createObjectURL": "Create object URL",
+      "makeCopy": "Make a copy",
+      "edit": "Edit",
+      "shiftDoubleClick": "Shift + Double click",
+      "slice": "Slice",
+      "cutShapeIntoTwo": "Cut the shape into two parts {{shortcut}}",
+      "simplify": "Simplify",
+      "reducePolygonPoints": "Reduce the number of polygon points",
+      "propagate": "Propagate",
+      "switchOrientation": "Switch orientation",
+      "orientation": "Orientation",
+      "resetPerspective": "Reset perspective",
+      "toBackground": "To background",
+      "toForeground": "To foreground",
+      "toOneLayerBackward": "To one layer backward",
+      "toOneLayerForward": "To one layer forward",
+      "moveToLayer": "Move to layer ...",
+      "changeColor": "Change {{colorBy}} color",
+      "remove": "Remove",
+      "runAnnotationAction": "Run annotation action"
+    },
+    "review": {
+      "describeIssue": "Please, describe the issue",
+      "fillOutField": "Please, fill out the field",
+      "submit": "Submit"
     },
     "appearance": {
       "appearance": "Appearance",
