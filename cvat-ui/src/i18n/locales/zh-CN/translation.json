@@ -264,6 +264,18 @@
       "bugTracker": "缺陷跟踪器",
       "annotationsStatistics": "标注统计"
     },
+    "workspace": {
+      "annotate": "标注",
+      "onTheImageUsing": "在图像上，使用",
+      "noAvailableLabels": "未找到可用标签",
+      "labelSelector": "标签选择器",
+      "labelTypeSelector": "标签类型选择器",
+      "numberOfPoints": "点数",
+      "noAttributesFound": "未找到属性",
+      "noObjectsFound": "未找到对象",
+      "cantPlaceTag": "无法在此帧放置标签",
+      "tagLabel": "标签："
+    },
     "appearance": {
       "appearance": "外观",
       "colorBy": "按颜色",

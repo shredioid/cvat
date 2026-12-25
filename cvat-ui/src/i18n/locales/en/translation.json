@@ -264,6 +264,18 @@
       "bugTracker": "Bug tracker",
       "annotationsStatistics": "Annotations statistics"
     },
+    "workspace": {
+      "annotate": "Annotate",
+      "onTheImageUsing": "on the image, using",
+      "noAvailableLabels": "No available labels found",
+      "labelSelector": "Label selector",
+      "labelTypeSelector": "Label type selector",
+      "numberOfPoints": "Number of points",
+      "noAttributesFound": "No attributes found",
+      "noObjectsFound": "No objects found",
+      "cantPlaceTag": "Can't place tag on this frame.",
+      "tagLabel": "Tag label:"
+    },
     "appearance": {
       "appearance": "Appearance",
       "colorBy": "Color by",

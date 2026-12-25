@@ -8,6 +8,7 @@ import {
 import React, {
     useCallback, useEffect, useReducer, useRef,
 } from 'react';
+import { useTranslation } from 'react-i18next';
 import Layout, { SiderProps } from 'antd/lib/layout';
 import { Row, Col } from 'antd/lib/grid';
 import Text from 'antd/lib/typography/Text';
@@ -59,6 +60,7 @@ function cancelCurrentCanvasOp(state: CombinedState): void {
 }
 
 function makeMessage(label: Label, labelType: State['labelType'], pointsCount: number): JSX.Element {
+    const { t } = useTranslation();
     let readableShape = '';
     if (labelType === LabelType.POINTS) {
         readableShape = pointsCount === 1 ? 'one point' : `${pointsCount} points`;
@@ -70,9 +72,9 @@ function makeMessage(label: Label, labelType: State['labelType'], pointsCount: n
 
     return (
         <>
-            <Text>Annotate</Text>
+            <Text>{t('annotation.workspace.annotate')}</Text>
             <Text strong>{` ${label.name} `}</Text>
-            <Text>on the image, using</Text>
+            <Text>{t('annotation.workspace.onTheImageUsing')}</Text>
             <Text strong>{` ${readableShape} `}</Text>
         </>
     );
@@ -217,6 +219,7 @@ const componentShortcuts = {
 registerComponentShortcuts(componentShortcuts);
 
 function SingleShapeSidebar(): JSX.Element {
+    const { t } = useTranslation();
     const appDispatch = useDispatch();
     const store = useStore<CombinedState>();
     const {
@@ -481,7 +484,7 @@ function SingleShapeSidebar(): JSX.Element {
         return (
             <Layout.Sider {...siderProps}>
                 <div className='cvat-single-shape-annotation-sidebar-not-found-wrapper'>
-                    <Text strong>No available labels found</Text>
+                    <Text strong>{t('annotation.workspace.noAvailableLabels')}</Text>
                 </div>
             </Layout.Sider>
         );
@@ -602,7 +605,7 @@ function SingleShapeSidebar(): JSX.Element {
                 <>
                     <Row justify='start' className='cvat-single-shape-annotation-sidebar-label'>
                         <Col>
-                            <Text strong>Label selector</Text>
+                            <Text strong>{t('annotation.workspace.labelSelector')}</Text>
                         </Col>
                     </Row>
                     <Row justify='start' className='cvat-single-shape-annotation-sidebar-label-select'>
@@ -620,7 +623,7 @@ function SingleShapeSidebar(): JSX.Element {
                 <>
                     <Row justify='start' className='cvat-single-shape-annotation-sidebar-label-type'>
                         <Col>
-                            <Text strong>Label type selector</Text>
+                            <Text strong>{t('annotation.workspace.labelTypeSelector')}</Text>
                         </Col>
                     </Row>
                     <Row justify='start' className='cvat-single-shape-annotation-sidebar-label-type-selector'>
@@ -720,7 +723,7 @@ function SingleShapeSidebar(): JSX.Element {
                 <>
                     <Row justify='start' className='cvat-single-shape-annotation-sidebar-points-count'>
                         <Col>
-                            <Text strong>Number of points</Text>
+                            <Text strong>{t('annotation.workspace.numberOfPoints')}</Text>
                         </Col>
                     </Row>
                     <Row justify='start' className='cvat-single-shape-annotation-sidebar-points-count-input'>
