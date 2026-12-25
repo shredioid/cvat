@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT
 
 import React, { useEffect, useCallback } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Col } from 'antd/lib/grid';
 import Icon, { InfoCircleOutlined } from '@ant-design/icons';
 import Select from 'antd/lib/select';
@@ -41,6 +42,7 @@ function RightGroup(props: Props): JSX.Element {
         annotationFilters,
         initialOpenGuide,
     } = props;
+    const { t } = useTranslation();
 
     const filters = annotationFilters.length;
 
@@ -67,8 +69,8 @@ function RightGroup(props: Props): JSX.Element {
             }
         }).catch((error: unknown) => {
             notification.error({
-                message: 'Could not receive annotation guide',
-                description: error instanceof Error ? error.message : 'Unknown error',
+                message: t('annotation.controls.couldNotReceiveGuide'),
+                description: error instanceof Error ? error.message : t('common.unknownError'),
             });
         });
     }, [jobInstance]);
@@ -121,7 +123,7 @@ function RightGroup(props: Props): JSX.Element {
                 }}
             >
                 <Icon component={FullscreenIcon} />
-                Fullscreen
+                {t('annotation.controls.fullscreen')}
             </Button>
             { jobInstance.guideId !== null && (
                 <Button
@@ -130,7 +132,7 @@ function RightGroup(props: Props): JSX.Element {
                     onClick={openGuide}
                 >
                     <Icon component={GuideIcon} />
-                    Guide
+                    {t('annotation.controls.guide')}
                 </Button>
             )}
             <Button
@@ -139,7 +141,7 @@ function RightGroup(props: Props): JSX.Element {
                 onClick={showStatistics}
             >
                 <InfoCircleOutlined />
-                Info
+                {t('annotation.controls.info')}
             </Button>
             <Button
                 type='link'
@@ -149,7 +151,7 @@ function RightGroup(props: Props): JSX.Element {
                 onClick={showFilters}
             >
                 <Icon component={FilterIcon} />
-                Filters
+                {t('annotation.controls.filters')}
             </Button>
             <div>
                 <Select

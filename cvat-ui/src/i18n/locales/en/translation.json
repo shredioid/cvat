@@ -12,6 +12,7 @@
     "reset": "Reset",
     "close": "Close",
     "continue": "Continue",
+    "unknownError": "Unknown error",
     "loading": "Loading...",
     "connecting": "Connecting...",
     "cannotConnectToServer": "Cannot connect to the server"
@@ -183,7 +184,12 @@
       "trackerAppliedToRectangles": "The tracker will be applied to drawn rectangles",
       "someObjectsDeleted": "Some objects were deleted",
       "emptyMasksDeleted": "As a result of removing the underlying pixels, some masks became empty and were subsequently deleted.",
-      "noLabels": "No labels"
+      "noLabels": "No labels",
+      "couldNotReceiveGuide": "Could not receive annotation guide",
+      "fullscreen": "Fullscreen",
+      "guide": "Guide",
+      "info": "Info",
+      "filters": "Filters"
     },
     "contextMenu": {
       "openIssue": "Open an issue ...",
