@@ -4,6 +4,7 @@
 // SPDX-License-Identifier: MIT
 
 import React, { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import Layout from 'antd/lib/layout';
 import Spin from 'antd/lib/spin';
 import notification from 'antd/lib/notification';
@@ -44,6 +45,7 @@ interface Props {
 }
 
 export default function AnnotationPageComponent(props: Props): JSX.Element {
+    const { t } = useTranslation();
     const {
         job, fetching, annotationsInitialized, workspace, frameNumber,
         getJob, closeJob, saveLogs, changeFrame,
@@ -116,7 +118,7 @@ export default function AnnotationPageComponent(props: Props): JSX.Element {
                 job.labels;
             if (!applicableLabels.length) {
                 notification.warning({
-                    message: 'No labels',
+                    message: t('annotation.controls.noLabels'),
                     description: (
                         <span>
                             {`${job.projectId ? 'Project' : 'Task'} ${

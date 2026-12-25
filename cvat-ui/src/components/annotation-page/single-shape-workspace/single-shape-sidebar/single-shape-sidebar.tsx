@@ -327,7 +327,7 @@ function SingleShapeSidebar(): JSX.Element {
                 await openCVWrapper.initialize(() => {});
             } catch (error: unknown) {
                 notification.error({
-                    message: 'Could not initialize OpenCV',
+                    message: t('annotation.controls.couldNotInitializeOpenCV'),
                     description: error instanceof Error ? error.message : String(error),
                 });
                 return;
@@ -362,7 +362,7 @@ function SingleShapeSidebar(): JSX.Element {
                 message.open({
                     duration: 1,
                     type: 'success',
-                    content: 'You tagged the job as completed',
+                    content: t('annotation.menu.jobTaggedCompleted'),
                     className: 'cvat-annotation-job-finished-success',
                 });
             })).finally(() => {

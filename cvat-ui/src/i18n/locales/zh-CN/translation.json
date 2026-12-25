@@ -180,7 +180,10 @@
       "waitingServerResponse": "正在等待服务器响应...",
       "couldNotInitializeOpenCV": "无法初始化 OpenCV 库",
       "followObjectEdges": "沿对象边缘勾勒轮廓。",
-      "trackerAppliedToRectangles": "跟踪器将应用于已绘制的矩形"
+      "trackerAppliedToRectangles": "跟踪器将应用于已绘制的矩形",
+      "someObjectsDeleted": "部分对象已删除",
+      "emptyMasksDeleted": "由于移除了底层像素，部分掩膜变空并已被删除。",
+      "noLabels": "无标签"
     },
     "contextMenu": {
       "openIssue": "打开问题…",

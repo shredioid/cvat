@@ -180,7 +180,10 @@
       "waitingServerResponse": "Waiting for a server response..",
       "couldNotInitializeOpenCV": "Could not initialize OpenCV library",
       "followObjectEdges": "Follow object edges to outline the object.",
-      "trackerAppliedToRectangles": "The tracker will be applied to drawn rectangles"
+      "trackerAppliedToRectangles": "The tracker will be applied to drawn rectangles",
+      "someObjectsDeleted": "Some objects were deleted",
+      "emptyMasksDeleted": "As a result of removing the underlying pixels, some masks became empty and were subsequently deleted.",
+      "noLabels": "No labels"
     },
     "contextMenu": {
       "openIssue": "Open an issue ...",

@@ -145,8 +145,8 @@ function BrushTools(): React.ReactPortal | null {
 
     getCore().config.removeUnderlyingMaskPixels.onEmptyMaskOccurrence = () => {
         notification.warning({
-            message: 'Some objects were deleted',
-            description: 'As a result of removing the underlying pixels, some masks became empty and were subsequently deleted.',
+            message: t('annotation.controls.someObjectsDeleted'),
+            description: t('annotation.controls.emptyMasksDeleted'),
             className: 'cvat-empty-masks-notification',
             duration: null,
         });
